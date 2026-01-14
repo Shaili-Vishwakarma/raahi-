@@ -1,0 +1,325 @@
+body {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.container {
+    margin: 0 auto 0 !important;
+    flex:1;
+}
+.navbar {
+    height: 5.2rem;
+    background-color: rgb(249, 249, 249);
+}
+.fa-airbnb {
+    color: #ff4d53;
+    font-size: 2.2rem;
+}
+.nav-airbnb {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #ff4d53;
+    font-family: 'Arial', sans-serif;
+}
+.nav-link {
+    white-space: nowrap;
+    font-size: 1.1rem;
+    margin-right: 1rem;
+    color: #1d1d1d !important;
+}
+.f-foot {
+    height: 8rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+.f-foot-socials i {
+    font-size: 1.5rem;
+    color: #484848;
+    margin-right: 1rem;
+}
+.f-foot-socials i:hover{
+    font-size: 1.6rem;
+    color: #2d2d2d;
+}
+.f-foot-links a {
+    text-decoration: none !important;
+    color: #484848 !important;
+    margin-right: 1.5rem;
+}
+
+/* cards */
+.card {
+    border: none !important;
+    margin-bottom: 2rem !important;
+    width: 100% !important;
+}
+.card-img-top {
+    border-radius: 1.5rem !important;
+    width: 100% !important;
+    height: 18rem;
+    object-fit: cover;
+    margin-bottom: 0.6rem;
+}
+.card-body {
+    padding: 0 !important;
+}
+.card-body .card-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+.listing-link {
+    text-decoration: none !important;
+    color: #1d1d1d !important;
+    display: block !important;
+    margin-bottom: 1rem;
+}
+
+/* card hover effect */
+.card-img-overlay{
+    opacity: 0 ;
+}
+.card-img-overlay:hover {
+    opacity: 0.2 ;
+    background-color: white ;
+}
+
+/* new page */
+.add-btn {
+    background-color: #ff4d53 !important;
+    color: white !important;
+    border: none !important;
+}
+
+/* show page */
+.show-btn {
+    display: flex;
+    gap: 1rem ;
+}
+.fa-arrow-left {
+    color: #ff4d53 !important;
+}
+.btn-back {
+    border: none !important;
+    border-radius: 50% !important
+}
+.review-card {
+    width: 100%;
+}
+
+/* Map Styles */
+.leaflet-container {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border: 2px solid #f0f0f0;
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: 8px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.2);
+}
+
+.leaflet-popup-content {
+    margin: 12px 16px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    line-height: 1.4;
+}
+
+#map, #newListingMap, #editListingMap {
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    transition: box-shadow 0.3s ease;
+}
+
+#map:hover, #newListingMap:hover, #editListingMap:hover {
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+.map-container {
+    margin: 20px 0 40px 0;
+    padding: 20px;
+    background: #fafafa;
+    border-radius: 16px;
+    border: 1px solid #e9ecef;
+}
+
+.map-label {
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+#map {
+    height: 400px; 
+    width: 100%; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.tax-info {
+    display: none;
+}
+
+.tax-toggle {
+    border: 1px solid rgba(0, 0, 0, 0.571);
+    border-radius: 1rem;
+    padding: 0.7rem;
+    margin-left: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.tax-toggle label {
+  font-size: small;
+  white-space: nowrap;
+}
+
+.search-btn {
+    border-radius: 50% !important;
+    height: 2.5rem;
+    width: 2.5rem;
+    display: flex;
+}
+
+.search-btn i {
+    align-items: center;
+    height: auto;
+}
+
+.search-input {
+    border-radius: 3rem !important;
+    padding: 0.55rem 3rem 0.55rem 1rem !important;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+}
+
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-icons {
+  text-align: center;
+  opacity: 0.75;
+  cursor: pointer;
+  min-width: 70px;
+}
+
+.filter-icons:hover {
+    opacity: 1;
+}
+
+.filter-icons i {
+  font-size: 1.3rem;
+}
+
+.filter-icons p {
+  margin: 0;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+/* MOBILE ONLY */
+@media (max-width: 576px) {
+  .filter-icons {
+    margin-right: 1rem;
+  }
+
+  .filter-icons i {
+    font-size: 1.2rem;
+  }
+
+  .filter-icons p {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    justify-content: flex-start;
+    padding: 0.5rem 0;
+  }
+
+  .filter-icons,
+  .tax-toggle {
+    flex: 0 0 auto;
+  }
+
+  /* hide scrollbar but keep scrolling */
+  .filter::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tax-toggle {
+    margin-left: 0;
+    margin-right: 1rem;
+  }
+
+  .navbar-collapse {
+    background-color: #f9f9f9;
+    padding: 1rem;
+    border-radius: 0 0 12px 12px;
+  }
+}
+
+@media (max-width: 992px) {
+  .search-box {
+    margin-top: 0.75rem;
+    justify-content: center;
+  }
+
+  .navbar-nav {
+    text-align: center;
+  }
+}
+
+/* Tablet + Mobile - 2 columns for tablets, 1 for mobile */
+@media (max-width: 1024px) {
+  .filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    justify-content: flex-start;
+    padding: 0.5rem 1rem;
+  }
+
+  .filter-icons,
+  .tax-toggle {
+    flex: 0 0 auto;
+  }
+
+  .filter::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Ensure proper spacing for Bootstrap grid */
+@media (min-width: 768px) and (max-width: 991px) {
+  .row > * {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  
+  .card {
+    margin-bottom: 1.5rem !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .row > * {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}

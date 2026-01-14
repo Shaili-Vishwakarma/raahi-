@@ -1,0 +1,27 @@
+<% layout('layouts/boilerplate') -%>
+<body>
+  <div class="row">
+    <div class="col-6 offset-3">
+      <br /><br />
+      <h3>Login on Airbnb</h3>
+      <br />
+      <form action="/login" method="post" class="needs-validation" novalidate >
+        <div>
+          <label for="username">Username:</label>
+          <input type="text" id="username" name="username" class="form-control" required/>
+          <div class="invalid-feedback">Enter Username</div>
+          <br />
+        </div>
+        <div>
+          <label for="password">Password:</label>
+          <input type="password" id="password" name="password" class="form-control" required/>
+            <div class="invalid-feedback">Password is required</div>
+          <br />
+        </div>
+        <br>
+        <button type="submit" class="btn add-btn">Login</button>
+        <br><br>
+      </form>
+    </div>
+  </div>
+</body>
