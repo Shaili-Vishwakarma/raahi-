@@ -10,17 +10,20 @@ const path = require('path');
 const ejsMate = require('ejs-mate');
 const ExpressError = require("./utils/ExpressError.js");
 const session = require("express-session");
-const MongoStore = require('connect-mongo').default;
 const flash = require("connect-flash");
 const passport = require('passport');
 const LocalStrategy = require('passport-local');
 const User = require('./models/user.js');
+const rateLimit = require('express-rate-limit');
 
-const listingsRoute = require("./routes/listing.js")
-const reviewsRoute = require("./routes/review.js")
-const userRoute = require("./routes/user.js")
+const listingsRoute  = require("./routes/listing.js")
+const reviewsRoute   = require("./routes/review.js")
+const userRoute      = require("./routes/user.js")
+const dashboardRoute = require("./routes/dashboard.js")
+const mapRoute       = require("./routes/map.js")
+const bookingRoute   = require("./routes/booking.js")
 
-const dbUrl = process.env.ATLASDB_URL;
+const dbUrl = process.env.ATLASDB_URL || 'mongodb://127.0.0.1:27017/raahi';
 
 app.engine('ejs', ejsMate);
 
@@ -45,26 +48,12 @@ mongoose.connection.on('error', (err) => {
   console.error('MongoDB connection error:', err);
 });
 
-const store = MongoStore.create({
-  mongoUrl: dbUrl,
-  crypto: {
-    secret: process.env.SESSION_SECRET,
-  },
-  touchAfter: 24 * 3600,
-});
-
-store.on("error", () => {
-  console.log("ERROR IN MONGO SESSION STORE", err);
-});
-
 // session options
 const sessionOptions = {
-  store,
-  secret: process.env.SESSION_SECRET,
+  secret: process.env.SESSION_SECRET || 'raahi-secret',
   resave: false,
   saveUninitialized: false,
   cookie: {
-    expires: Date.now() + 7 * 24 * 60 * 60 * 1000,
     maxAge: 7 * 24 * 60 * 60 * 1000,
     httpOnly: true,
   }
@@ -88,14 +77,33 @@ app.use((req, res, next ) => {
   res.locals.success = req.flash("success");
   res.locals.error = req.flash("error");
   res.locals.currUser = req.user;
+  res.locals.search = req.query.search || '';
+  res.locals.category = req.query.category || 'all';
+  res.locals.fullWidth = false;
+  res.locals.mapPage = false;
   next();
 });
 
 
 // other routes
-app.use("/listings", listingsRoute);  // listing routes
-app.use("/listings/:id/reviews", reviewsRoute);  //review routes
-app.use("/", userRoute);  // user routes
+app.use("/listings",  listingsRoute);
+app.use("/listings/:id/reviews", reviewsRoute);
+
+// Rate limit auth routes — 10 attempts per 15 minutes
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  message: 'Too many login attempts. Please try again in 15 minutes.',
+  standardHeaders: true,
+  legacyHeaders: false
+});
+app.use("/login",  authLimiter);
+app.use("/signup", authLimiter);
+
+app.use("/",          userRoute);
+app.use("/dashboard", dashboardRoute);
+app.use("/map",       mapRoute);
+app.use("/",          bookingRoute);
 
 
 // page not found error
