@@ -1,0 +1,332 @@
+<% layout('layouts/boilerplate') -%>
+
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+
+      <a href="/listings/<%= listing._id %>" class="text-decoration-none text-muted mb-3 d-inline-block">
+        <i class="fa-solid fa-arrow-left me-1"></i> Back to listing
+      </a>
+
+      <div class="row g-4">
+
+        <!-- Left: Calendar + Date picker -->
+        <div class="col-lg-7">
+          <div class="raahi-booking-card">
+            <%
+              const bookLabels = {
+                stay:      { heading: 'Select Dates',       sub: 'Choose your check-in and check-out dates' },
+                food:      { heading: 'Book a Table',        sub: 'Select your preferred date and time' },
+                tourist:   { heading: 'Book a Guide',        sub: 'Select your visit date' },
+                shopping:  { heading: 'Schedule a Visit',    sub: 'Pick a date to visit' },
+                emergency: { heading: 'Book Appointment',    sub: 'Select your preferred appointment date' },
+                travel:    { heading: 'Plan Your Journey',   sub: 'Select your travel date' },
+              };
+              const bl = bookLabels[listing.category] || bookLabels.stay;
+            %>
+            <h5 class="mb-1" style="font-family:'Poppins',sans-serif; font-weight:700;">
+              <%= bl.heading %>
+            </h5>
+            <p class="text-muted mb-3" style="font-size:0.88rem;"><%= bl.sub %></p>
+
+            <!-- Calendar -->
+            <div id="bookingCalendar"></div>
+
+            <!-- Date inputs -->
+            <div class="row g-3 mt-3">
+              <div class="col-6">
+                <label class="form-label fw-500" style="font-size:0.85rem;">Check-in</label>
+                <input type="date" id="checkIn" class="form-control raahi-input" required>
+              </div>
+              <div class="col-6">
+                <label class="form-label fw-500" style="font-size:0.85rem;">Check-out</label>
+                <input type="date" id="checkOut" class="form-control raahi-input" required>
+              </div>
+            </div>
+
+            <!-- Nights summary -->
+            <div id="nightsSummary" class="mt-3 p-3 rounded" style="background:#f8fafc; display:none;">
+              <div class="d-flex justify-content-between">
+                <span class="text-muted" style="font-size:0.9rem;">
+                  &#8377;<%= listing.price.toLocaleString("en-IN") %> ×
+                  <span id="nightsCount">0</span>
+                  <%= listing.category === 'stay' ? 'nights' : 'days' %>
+                </span>
+                <span style="font-weight:600;" id="totalDisplay">&#8377;0</span>
+              </div>
+              <hr class="my-2">
+              <div class="d-flex justify-content-between fw-600">
+                <span>Total</span>
+                <span id="grandTotal">&#8377;0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Listing summary + Pay button -->
+        <div class="col-lg-5">
+          <div class="raahi-booking-card raahi-booking-summary">
+            <%
+              const bookCfg = {
+                stay:      { priceLabel: '/ night',          payBtn: 'Reserve & Pay',      payIcon: 'fa-lock',            nightLabel: 'nights' },
+                food:      { priceLabel: 'avg per person',   payBtn: 'Book a Table',        payIcon: 'fa-utensils',        nightLabel: 'days'   },
+                tourist:   { priceLabel: 'entry / guide fee',payBtn: 'Book Guide',          payIcon: 'fa-person-hiking',   nightLabel: 'days'   },
+                shopping:  { priceLabel: 'starting price',   payBtn: 'Schedule Visit',      payIcon: 'fa-store',           nightLabel: 'days'   },
+                emergency: { priceLabel: 'consultation fee', payBtn: 'Book Appointment',    payIcon: 'fa-calendar-plus',   nightLabel: 'days'   },
+                travel:    { priceLabel: 'fare approx.',     payBtn: 'Confirm Booking',     payIcon: 'fa-train',           nightLabel: 'days'   },
+              };
+              const bc = bookCfg[listing.category] || bookCfg.stay;
+            %>
+
+            <!-- Listing info -->
+            <img src="<%= listing.image.url %>" alt="<%= listing.title %>"
+                 style="width:100%; height:160px; object-fit:cover; border-radius:12px; margin-bottom:12px;">
+            <span class="raahi-badge badge-<%= listing.category || 'stay' %> mb-2">
+              <%= listing.category || 'stay' %>
+            </span>
+            <h6 style="font-family:'Poppins',sans-serif; font-weight:700;"><%= listing.title %></h6>
+            <p class="text-muted mb-1" style="font-size:0.85rem;">
+              <i class="fa-solid fa-location-dot" style="color:#FF6B35;"></i>
+              <%= listing.location %>, <%= listing.country %>
+            </p>
+            <p class="mb-3" style="font-weight:600; font-size:1rem;">
+              &#8377;<%= listing.price.toLocaleString("en-IN") %>
+              <span class="text-muted fw-normal" style="font-size:0.82rem;"> <%= bc.priceLabel %></span>
+            </p>
+
+            <% if(listing.openingHours) { %>
+            <p class="text-muted mb-2" style="font-size:0.82rem;">
+              <i class="fa-solid fa-clock me-1"></i> <%= listing.openingHours %>
+            </p>
+            <% } %>
+
+            <!-- Pay button -->
+            <button id="payBtn" class="btn raahi-btn-primary w-100 py-2 mt-2" disabled>
+              <i class="fa-solid <%= bc.payIcon %> me-1"></i>
+              <%= bc.payBtn %>
+            </button>
+            <p class="text-muted text-center mt-2 mb-0" style="font-size:0.78rem;">
+              <i class="fa-solid fa-shield-halved me-1"></i>
+              Secure payment via Razorpay
+            </p>
+
+            <!-- Booked dates notice -->
+            <div id="bookedNotice" class="alert alert-warning mt-3 mb-0" style="font-size:0.82rem; display:none;">
+              <i class="fa-solid fa-triangle-exclamation me-1"></i>
+              Selected dates overlap with an existing booking.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Razorpay SDK -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<!-- Pass server data safely via data attributes -->
+<div id="bookingData" style="display:none;"
+     data-price="<%= listing.price %>"
+     data-listing-id="<%= listing._id %>"
+     data-listing-title="<%= listing.title %>"
+     data-listing-category="<%= listing.category %>"
+     data-razorpay-key="<%= razorpayKeyId %>"
+     data-user-name="<%= currUser ? currUser.username : '' %>"
+     data-user-email="<%= currUser ? currUser.email : '' %>"
+     data-booked='<%- bookedDates %>'>
+</div>
+
+<script>
+  const bd = document.getElementById('bookingData').dataset;
+  const PRICE_PER_NIGHT  = parseFloat(bd.price);
+  const LISTING_ID       = bd.listingId;
+  const LISTING_TITLE    = bd.listingTitle;
+  const LISTING_CATEGORY = bd.listingCategory;
+  const RAZORPAY_KEY     = bd.razorpayKey;
+  const USER_NAME        = bd.userName;
+  const USER_EMAIL       = bd.userEmail;
+
+  let bookedRanges = [];
+  try { bookedRanges = JSON.parse(bd.booked); } catch(e) {}
+
+  // Set min date to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('checkIn').min = today;
+  document.getElementById('checkOut').min = today;
+
+  // Build simple calendar
+  function buildCalendar() {
+    const cal = document.getElementById('bookingCalendar');
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+
+    const monthNames = ['January','February','March','April','May','June',
+                        'July','August','September','October','November','December'];
+    const days = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    let html = '<div class="raahi-cal">';
+    html += '<div class="raahi-cal-header">' + monthNames[month] + ' ' + year + '</div>';
+    html += '<div class="raahi-cal-grid">';
+    days.forEach(d => { html += '<div class="raahi-cal-day-name">' + d + '</div>'; });
+
+    for (let i = 0; i < firstDay; i++) html += '<div></div>';
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = year + '-' + String(month+1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+      const isPast = dateStr < today;
+      const isBooked = isDateBooked(dateStr);
+      let cls = 'raahi-cal-date';
+      if (isPast) cls += ' cal-past';
+      else if (isBooked) cls += ' cal-booked';
+      html += '<div class="' + cls + '" data-date="' + dateStr + '">' + d + '</div>';
+    }
+
+    html += '</div></div>';
+    cal.innerHTML = html;
+
+    // Click to set dates
+    cal.querySelectorAll('.raahi-cal-date:not(.cal-past):not(.cal-booked)').forEach(el => {
+      el.addEventListener('click', () => {
+        const d = el.dataset.date;
+        const ci = document.getElementById('checkIn');
+        const co = document.getElementById('checkOut');
+        if (!ci.value || (ci.value && co.value)) {
+          ci.value = d; co.value = '';
+        } else if (d > ci.value) {
+          co.value = d;
+        } else {
+          ci.value = d; co.value = '';
+        }
+        updateSummary();
+        highlightRange();
+      });
+    });
+  }
+
+  function isDateBooked(dateStr) {
+    return bookedRanges.some(b => {
+      const ci = new Date(b.checkIn).toISOString().split('T')[0];
+      const co = new Date(b.checkOut).toISOString().split('T')[0];
+      return dateStr >= ci && dateStr < co;
+    });
+  }
+
+  function highlightRange() {
+    const ci = document.getElementById('checkIn').value;
+    const co = document.getElementById('checkOut').value;
+    document.querySelectorAll('.raahi-cal-date').forEach(el => {
+      el.classList.remove('cal-selected', 'cal-in-range');
+      if (el.dataset.date === ci || el.dataset.date === co) el.classList.add('cal-selected');
+      else if (ci && co && el.dataset.date > ci && el.dataset.date < co) el.classList.add('cal-in-range');
+    });
+  }
+
+  function updateSummary() {
+    const ci = document.getElementById('checkIn').value;
+    const co = document.getElementById('checkOut').value;
+    const payBtn = document.getElementById('payBtn');
+    const summary = document.getElementById('nightsSummary');
+    const notice = document.getElementById('bookedNotice');
+
+    if (!ci || !co || co <= ci) {
+      summary.style.display = 'none';
+      payBtn.disabled = true;
+      return;
+    }
+
+    // Check overlap
+    const hasOverlap = bookedRanges.some(b => {
+      const bci = new Date(b.checkIn).toISOString().split('T')[0];
+      const bco = new Date(b.checkOut).toISOString().split('T')[0];
+      return ci < bco && co > bci;
+    });
+
+    notice.style.display = hasOverlap ? 'block' : 'none';
+    if (hasOverlap) { payBtn.disabled = true; return; }
+
+    const nights = Math.ceil((new Date(co) - new Date(ci)) / (1000*60*60*24));
+    const total = PRICE_PER_NIGHT * nights;
+
+    document.getElementById('nightsCount').textContent = nights;
+    document.getElementById('totalDisplay').textContent = '₹' + total.toLocaleString('en-IN');
+    document.getElementById('grandTotal').textContent = '₹' + total.toLocaleString('en-IN');
+    summary.style.display = 'block';
+    payBtn.disabled = false;
+  }
+
+  document.getElementById('checkIn').addEventListener('change', () => { updateSummary(); highlightRange(); });
+  document.getElementById('checkOut').addEventListener('change', () => { updateSummary(); highlightRange(); });
+
+  // Pay button — create order then open Razorpay
+  document.getElementById('payBtn').addEventListener('click', async () => {
+    const ci = document.getElementById('checkIn').value;
+    const co = document.getElementById('checkOut').value;
+
+    const btn = document.getElementById('payBtn');
+    btn.setAttribute('data-original-label', btn.innerHTML);
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Processing...';
+
+    try {
+      const res = await fetch('/listings/' + LISTING_ID + '/book/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ checkIn: ci, checkOut: co })
+      });
+      const order = await res.json();
+
+      const options = {
+        key: RAZORPAY_KEY,
+        amount: order.amount,
+        currency: order.currency,
+        name: 'Raaही',
+        description: LISTING_TITLE + ' — ' + order.nights + (LISTING_CATEGORY === 'stay' ? ' night(s)' : ' day(s)'),
+        order_id: order.orderId,
+        prefill: { name: USER_NAME, email: USER_EMAIL },
+        theme: { color: '#FF6B35' },
+        handler: async function(response) {
+          // Verify payment
+          const verify = await fetch('/listings/' + LISTING_ID + '/book/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+              bookingId: order.bookingId
+            })
+          });
+          const result = await verify.json();
+          if (result.success) {
+            window.location.href = '/bookings?success=1';
+          } else {
+            alert('Payment verification failed. Please contact support.');
+          }
+        },
+        modal: {
+          ondismiss: function() {
+            btn.disabled = false;
+            btn.innerHTML = btn.getAttribute('data-original-label');
+          }
+        }
+      };
+
+      const rzp = new Razorpay(options);
+      rzp.open();
+
+    } catch(e) {
+      console.error(e);
+      btn.disabled = false;
+      btn.innerHTML = btn.getAttribute('data-original-label');
+      alert('Something went wrong. Please try again.');
+    }
+  });
+
+  buildCalendar();
+</script>
