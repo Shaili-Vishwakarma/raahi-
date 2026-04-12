@@ -1,0 +1,135 @@
+/* =============================================
+   Raaही Dark Mode
+   Applied via: body.dark-mode
+============================================= */
+
+body.dark-mode {
+    --raahi-bg:   #0f172a;
+    --raahi-text: #e2e8f0;
+    --raahi-muted: #94a3b8;
+    background-color: #0f172a !important;
+    color: #e2e8f0 !important;
+}
+
+body.dark-mode .raahi-navbar,
+body.dark-mode .raahi-filter-wrap,
+body.dark-mode .raahi-bottom-nav {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+body.dark-mode .raahi-brand { color: #FF6B35 !important; }
+
+body.dark-mode .raahi-card,
+body.dark-mode .card {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+body.dark-mode .raahi-info-chip {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+body.dark-mode .raahi-stat-card {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode .raahi-empty-state {
+    background: #1e293b;
+    border-color: #334155;
+    color: #94a3b8;
+}
+
+body.dark-mode .raahi-search-form {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode .raahi-search-input,
+body.dark-mode .raahi-search-select {
+    background: transparent;
+    color: #e2e8f0;
+}
+
+body.dark-mode .raahi-search-divider { background: #334155; }
+
+body.dark-mode .raahi-map-sidebar,
+body.dark-mode .raahi-map-sidebar-header {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+body.dark-mode .raahi-map-card:hover { background: #0f172a; }
+body.dark-mode .raahi-map-card.active { background: #1a1a2e; }
+
+body.dark-mode .raahi-cat-pill {
+    background: #1e293b;
+    border-color: #334155;
+    color: #94a3b8;
+}
+
+body.dark-mode .raahi-footer {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+body.dark-mode .border-bottom,
+body.dark-mode .border-top { border-color: #334155 !important; }
+
+body.dark-mode .text-muted { color: #94a3b8 !important; }
+
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+body.dark-mode .form-control:focus,
+body.dark-mode .form-select:focus {
+    background: #1e293b;
+    color: #e2e8f0;
+}
+
+body.dark-mode .nav-link { color: #e2e8f0 !important; }
+
+body.dark-mode .page-link {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+body.dark-mode .page-item.active .page-link {
+    background: var(--raahi-primary);
+    border-color: var(--raahi-primary);
+}
+
+/* Dark mode toggle button */
+.dark-mode-toggle {
+    background: none;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 50px;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: inherit;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+body.dark-mode .dark-mode-toggle {
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+.dark-mode-toggle:hover {
+    background: var(--raahi-primary);
+    border-color: var(--raahi-primary);
+    color: #fff;
+}
