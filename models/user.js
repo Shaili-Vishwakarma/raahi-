@@ -6,7 +6,14 @@ const userSchema = new Schema({
     email: {
         type: String,
         required: true,
-    }
+    },
+    // Phase 1: savedListings for wishlist feature (Phase 4)
+    savedListings: [
+        {
+            type: Schema.Types.ObjectId,
+            ref: 'Listing'
+        }
+    ]
 });
 
 userSchema.plugin(passportLocalMongoose);
