@@ -1,29 +1,85 @@
-<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+<nav class="navbar navbar-expand-md border-bottom sticky-top raahi-navbar">
     <div class="container-fluid">
-    <a class="navbar-brand" href="/listings"><i class="fa-brands fa-airbnb"></i> <class class="nav-airbnb">airbnb</class></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav">
-        <a class="nav-link" href="/listings">Explore</a>
-      </div>
-      <div class="navbar-nav ms-auto search-box">
-          <form class="d-flex" role="search">
-          <input class="form-control me-2 search-input" type="search" placeholder="Search Destination" aria-label="Search"/>
-          <button class="btn search-btn add-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
-        </form>
-      </div>
-      <div class="navbar-nav ms-auto">
-        <a class="nav-link" href="/listings/new">Airbnb your home</a>
-        <% if(!currUser) { %>
-          <a class="nav-link" href="/signup"><b>SignUp</b></a>
-          <a class="nav-link" href="/login"><b>Login</b></a>
-        <% } %>
-        <% if(currUser) { %>
-        <a class="nav-link" href="/logout"><b>Logout</b></a>
-        <% } %>
-      </div>
+        <!-- Brand -->
+        <a class="navbar-brand raahi-brand" href="/listings">
+            <i class="fa-solid fa-compass"></i> Raaही
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <!-- Left links -->
+            <div class="navbar-nav">
+                <a class="nav-link" href="/listings">Explore</a>
+                <a class="nav-link" href="/map">
+                    <i class="fa-solid fa-map"></i> Map
+                </a>
+            </div>
+
+            <!-- Smart Search bar -->
+            <div class="navbar-nav mx-auto search-box">
+                <form class="raahi-search-form" id="searchForm" action="/listings" method="GET">
+                    <!-- Hidden lat/lng for geo search -->
+                    <input type="hidden" name="lat" id="geoLat">
+                    <input type="hidden" name="lng" id="geoLng">
+
+                    <!-- Category dropdown -->
+                    <select name="category" class="raahi-search-select" title="Category">
+                        <option value="all"      <%= typeof category !== 'undefined' && category === 'all'       ? 'selected' : '' %>>All</option>
+                        <option value="stay"     <%= typeof category !== 'undefined' && category === 'stay'      ? 'selected' : '' %>>🏨 Stay</option>
+                        <option value="food"     <%= typeof category !== 'undefined' && category === 'food'      ? 'selected' : '' %>>🍽️ Food</option>
+                        <option value="tourist"  <%= typeof category !== 'undefined' && category === 'tourist'   ? 'selected' : '' %>>📸 Tourist</option>
+                        <option value="shopping" <%= typeof category !== 'undefined' && category === 'shopping'  ? 'selected' : '' %>>🛒 Shopping</option>
+                        <option value="emergency"<%= typeof category !== 'undefined' && category === 'emergency' ? 'selected' : '' %>>🏥 Emergency</option>
+                        <option value="travel"   <%= typeof category !== 'undefined' && category === 'travel'    ? 'selected' : '' %>>⛽ Travel</option>
+                    </select>
+
+                    <div class="raahi-search-divider"></div>
+
+                    <!-- Text input -->
+                    <input class="raahi-search-input"
+                           type="search"
+                           name="search"
+                           placeholder="Search destinations..."
+                           value="<%= typeof search !== 'undefined' ? search : '' %>"
+                           autocomplete="off"
+                           aria-label="Search"/>
+
+                    <!-- Geo-locate button -->
+                    <button type="button" class="raahi-geo-btn" id="geoBtn" title="Find places near me">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                    </button>
+
+                    <!-- Submit -->
+                    <button class="raahi-search-submit" type="submit">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right links -->
+            <div class="navbar-nav ms-auto align-items-center gap-1">
+                <a class="nav-link" href="/listings/new">List a Place</a>
+                <% if(!currUser) { %>
+                    <a class="nav-link" href="/signup"><b>Sign Up</b></a>
+                    <a class="nav-link" href="/login"><b>Login</b></a>
+                <% } %>
+                <% if(currUser) { %>
+                    <a class="nav-link" href="/dashboard">
+                        <i class="fa-solid fa-user-circle"></i> Dashboard
+                    </a>
+                    <a class="nav-link" href="/bookings">
+                        <i class="fa-solid fa-calendar-check"></i> Bookings
+                    </a>
+                    <a class="nav-link" href="/logout"><b>Logout</b></a>
+                <% } %>
+                <!-- Dark mode toggle -->
+                <button class="dark-mode-toggle ms-1" id="darkModeToggle" title="Toggle dark mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
     </div>
-  </div>
 </nav>
