@@ -13,7 +13,7 @@ module.exports.userSignup = async(req, res ) => {
       if (err) {
         next(err);
       }
-      req.flash("success", "Welcome to Airbnb");
+      req.flash("success", "Welcome to Raaही!");
       res.redirect("/listings");
     });
   } catch (e) {
@@ -27,7 +27,7 @@ module.exports.loginForm = (req, res ) => {
 }
 
 module.exports.userLogin = async(req, res) => {
-    req.flash("success", "Welcome back to Airbnb!");
+    req.flash("success", "Welcome back to Raaही!");
     let redirectUrl = res.locals.redirectUrl || "/listings";
     res.redirect(redirectUrl);
 }
