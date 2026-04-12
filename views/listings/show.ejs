@@ -1,63 +1,453 @@
 <% layout('layouts/boilerplate') -%>
-<script>
-  const MAP_LAT = Number("<%= lat %>");
-  const MAP_LNG = Number("<%= lng %>");
-  const LISTING_TITLE = "<%= listing.title %>";
-  const LISTING_LOCATION = "<%= listing.location %>";
-  const LISTING_COUNTRY = "<%= listing.country %>";
-  const LISTING_PRICE = Number("<%= listing.price %>");
-</script>
-<body>
-  <br /><br />
+
+<div class="container py-4">
   <div class="row">
-    <div class="col-8 offset-2">
-      <h3><%= listing.title %></h3>
-      <br />
-      <div class="card" style="width: 20rem">
-        <div class="col-md-7 offset-md-2">
-          <img
-            src="<%= listing.image.url %>"
-            class="card-img-top"
-            alt="listing-image"
-          />
-        </div>
-        <div class="card-body">
-        </div>
-      </div>
-      <p>Owner: <strong><i><%= listing.owner.username %></i></strong></p>
-      <p><%= listing.description %></p>
-      <p>Price: &#8377;<%= listing.price.toLocaleString("en-IN") %> / night </p>
-      <p><%= listing.location %> , <%= listing.country %></p>
-      
-      <br />
+    <div class="col-lg-8 offset-lg-2">
 
-      <% if(currUser && currUser._id.equals(listing.owner._id)) { %>
-      <div class="show-btn">
-        <a href="/listings"
-          ><button class="btn btn-light btn-back">
-            <i class="fa-solid fa-arrow-left"></i></button
-        ></a>
-        <a type="submit" href="/listings/<%= listing._id %>/edit"
-          ><button class="btn add-btn">Edit listing</button></a
-        >
-        <form
-          action="/listings/<%= listing._id %>?_method=DELETE"
-          method="post"
-        >
-          <button type="submit" class="btn btn-dark">Delete listing</button>
-        </form>
+      <!-- Title + badges -->
+      <div class="d-flex align-items-center gap-2 flex-wrap mb-2">
+        <span class="raahi-badge badge-<%= listing.category || 'stay' %>">
+          <%= listing.category || 'stay' %>
+        </span>
+        <% if(listing.isVerified) { %>
+        <span class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified</span>
+        <% } %>
       </div>
-      <br /> <hr><br /><br>
+
+      <h2 style="font-family:'Poppins',sans-serif; font-weight:700;">
+        <%= listing.title %>
+      </h2>
+      <p class="text-muted mb-3">
+        <i class="fa-solid fa-location-dot" style="color:var(--raahi-primary);"></i>
+        <%= listing.location %>, <%= listing.country %>
+        &nbsp;&nbsp;
+        <span class="raahi-views-count">
+          <i class="fa-solid fa-eye"></i> <%= listing.views || 0 %> views
+        </span>
+      </p>
+
+      <!-- Image -->
+      <img src="<%= listing.image.url %>" alt="<%= listing.title %>"
+           class="img-fluid w-100 mb-4"
+           style="border-radius:16px; max-height:420px; object-fit:cover;">
+
+      <!-- Info grid -->
+      <%
+        // Category-aware price label and CTA config
+        const catConfig = {
+          stay:      { priceLabel: '/ night',       priceIcon: 'fa-moon',          ctaLabel: 'Reserve',          ctaIcon: 'fa-calendar-check' },
+          food:      { priceLabel: 'avg per person', priceIcon: 'fa-utensils',      ctaLabel: 'View Menu',        ctaIcon: 'fa-book-open' },
+          tourist:   { priceLabel: 'entry fee',      priceIcon: 'fa-ticket',        ctaLabel: 'Book Guide',       ctaIcon: 'fa-person-hiking' },
+          shopping:  { priceLabel: 'starting price', priceIcon: 'fa-bag-shopping',  ctaLabel: 'Visit Market',     ctaIcon: 'fa-store' },
+          emergency: { priceLabel: 'consultation',   priceIcon: 'fa-stethoscope',   ctaLabel: 'Book Appointment', ctaIcon: 'fa-calendar-plus' },
+          travel:    { priceLabel: 'fare approx.',   priceIcon: 'fa-train',         ctaLabel: 'Get Directions',   ctaIcon: 'fa-diamond-turn-right' },
+        };
+        const cfg = catConfig[listing.category] || catConfig.stay;
+      %>
+
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="raahi-info-chip">
+            <i class="fa-solid <%= cfg.priceIcon %>"></i>
+            <% if(listing.price === 0) { %>
+            <span style="color:#15803d; font-weight:600;">Free</span>
+            <% } else { %>
+            <span>&#8377;<%= listing.price.toLocaleString("en-IN") %> <small class="text-muted"><%= cfg.priceLabel %></small></span>
+            <% } %>
+          </div>
+        </div>
+        <% if(listing.priceRange) { %>
+        <div class="col-6 col-md-3">
+          <div class="raahi-info-chip">
+            <i class="fa-solid fa-tag"></i>
+            <span class="text-capitalize"><%= listing.priceRange %></span>
+          </div>
+        </div>
+        <% } %>
+        <% if(listing.openingHours) { %>
+        <div class="col-6 col-md-3">
+          <div class="raahi-info-chip">
+            <i class="fa-solid fa-clock"></i>
+            <span><%= listing.openingHours %></span>
+          </div>
+        </div>
+        <% } %>
+        <% if(listing.phone) { %>
+        <div class="col-6 col-md-3">
+          <div class="raahi-info-chip">
+            <i class="fa-solid fa-phone"></i>
+            <span><%= listing.phone %></span>
+          </div>
+        </div>
+        <% } %>
+      </div>
+
+      <!-- Description -->
+      <p class="mb-4" style="line-height:1.8;"><%= listing.description %></p>
+
+      <hr>
+
+      <!-- ── What this place offers ── -->
+      <div class="mb-4">
+        <h5 class="raahi-section-title">
+          <i class="fa-solid fa-star" style="color:var(--raahi-primary);"></i>
+          What this place offers
+        </h5>
+        <%
+          const amenityIcons = {
+            'WiFi': 'fa-wifi', 'Parking': 'fa-square-parking', 'AC': 'fa-snowflake',
+            'Pool': 'fa-person-swimming', 'Breakfast': 'fa-mug-hot', 'Kitchen': 'fa-kitchen-set',
+            'TV': 'fa-tv', 'Pet-friendly': 'fa-paw'
+          };
+          // Only show amenity grid for stay — others just show what they have
+          const allAmenities = ['WiFi','Parking','AC','Pool','Breakfast','Kitchen','TV','Pet-friendly'];
+          const isStay = listing.category === 'stay';
+        %>
+
+        <% if(isStay) { %>
+        <!-- Stay: show full amenity grid with available/unavailable -->
+        <div class="row g-3">
+          <% allAmenities.forEach(a => {
+            const has = listing.amenities && listing.amenities.includes(a);
+          %>
+          <div class="col-6 col-md-4">
+            <div class="raahi-amenity-row <%= has ? '' : 'raahi-amenity-unavailable' %>">
+              <i class="fa-solid <%= amenityIcons[a] || 'fa-check' %>"></i>
+              <span><%= a %></span>
+              <% if(!has) { %><span class="ms-auto" style="font-size:0.75rem;">Not available</span><% } %>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+
+        <% } else if(listing.amenities && listing.amenities.length > 0) { %>
+        <!-- Other categories: only show what they actually have -->
+        <div class="row g-3">
+          <% listing.amenities.forEach(a => { %>
+          <div class="col-6 col-md-4">
+            <div class="raahi-amenity-row">
+              <i class="fa-solid <%= amenityIcons[a] || 'fa-circle-check' %>"></i>
+              <span><%= a %></span>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+
+        <% } else { %>
+        <p class="text-muted" style="font-size:0.9rem;">No specific facilities listed.</p>
+        <% } %>
+      </div>
+
+      <hr>
+
+      <!-- ── Meet your host ── -->
+      <div class="mb-4">
+        <h5 class="raahi-section-title">
+          <i class="fa-solid fa-user-circle" style="color:var(--raahi-primary);"></i>
+          Meet your host
+        </h5>
+        <div class="raahi-host-card">
+          <div class="raahi-host-avatar">
+            <%= listing.owner.username.charAt(0).toUpperCase() %>
+          </div>
+          <div>
+            <h6 class="mb-0" style="font-family:'Poppins',sans-serif; font-weight:700;">
+              @<%= listing.owner.username %>
+            </h6>
+            <p class="text-muted mb-1" style="font-size:0.85rem;">
+              <i class="fa-solid fa-envelope me-1"></i>
+              <%
+                // Mask email for privacy: show only first 2 chars + domain
+                const emailParts = listing.owner.email.split('@');
+                const maskedEmail = emailParts[0].slice(0,2) + '***@' + emailParts[1];
+              %>
+              <%= maskedEmail %>
+            </p>
+            <% if(listing.phone) { %>
+            <p class="text-muted mb-1" style="font-size:0.85rem;">
+              <i class="fa-solid fa-phone me-1"></i><%= listing.phone %>
+            </p>
+            <% } %>
+            <% if(listing.website) { %>
+            <p class="mb-0" style="font-size:0.85rem;">
+              <i class="fa-solid fa-globe me-1"></i>
+              <a href="<%= listing.website %>" target="_blank" style="color:var(--raahi-primary);">
+                <%= listing.website %>
+              </a>
+            </p>
+            <% } %>
+            <div class="mt-2">
+              <span class="raahi-badge badge-stay" style="font-size:0.7rem;">
+                <i class="fa-solid fa-shield-halved me-1"></i>
+                Identity verified
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr>
+
+      <!-- ── Things to know ── -->
+      <div class="mb-4">
+        <h5 class="raahi-section-title">
+          <i class="fa-solid fa-circle-info" style="color:var(--raahi-primary);"></i>
+          Things to know
+        </h5>
+        <div class="row g-3">
+
+          <!-- Cancellation policy — only for paid stay/tourist/emergency -->
+          <% if(listing.price > 0 && ['stay','tourist','emergency'].includes(listing.category)) { %>
+          <div class="col-md-4">
+            <div class="raahi-know-card">
+              <h6><i class="fa-solid fa-calendar-xmark me-2" style="color:var(--raahi-primary);"></i>Cancellation policy</h6>
+              <ul class="raahi-know-list">
+                <li>Free cancellation before 48 hours</li>
+                <li>50% refund if cancelled within 48 hours</li>
+                <li>No refund after check-in</li>
+              </ul>
+            </div>
+          </div>
+          <% } %>
+
+          <!-- Category-specific rules -->
+          <div class="col-md-4">
+            <div class="raahi-know-card">
+              <% if(listing.category === 'stay') { %>
+              <h6><i class="fa-solid fa-list-check me-2" style="color:var(--raahi-secondary);"></i>House rules</h6>
+              <ul class="raahi-know-list">
+                <li>Check-in: <%= listing.openingHours || 'Flexible' %></li>
+                <li>No smoking on premises</li>
+                <li>No parties or events</li>
+                <li>Pets: <%= listing.amenities && listing.amenities.includes('Pet-friendly') ? 'Allowed' : 'Not allowed' %></li>
+              </ul>
+              <% } else if(listing.category === 'food') { %>
+              <h6><i class="fa-solid fa-utensils me-2" style="color:var(--raahi-secondary);"></i>Dining info</h6>
+              <ul class="raahi-know-list">
+                <li>Timings: <%= listing.openingHours || 'Check with restaurant' %></li>
+                <li>Reservations recommended on weekends</li>
+                <li>Outside food not allowed</li>
+                <li>Dress code: Casual</li>
+              </ul>
+              <% } else if(listing.category === 'tourist') { %>
+              <h6><i class="fa-solid fa-camera me-2" style="color:var(--raahi-secondary);"></i>Visitor guidelines</h6>
+              <ul class="raahi-know-list">
+                <li>Timings: <%= listing.openingHours || 'Check before visiting' %></li>
+                <li>Photography may be restricted inside</li>
+                <li>Carry valid ID proof</li>
+                <li>Respect the site and local customs</li>
+              </ul>
+              <% } else if(listing.category === 'shopping') { %>
+              <h6><i class="fa-solid fa-bag-shopping me-2" style="color:var(--raahi-secondary);"></i>Shopping tips</h6>
+              <ul class="raahi-know-list">
+                <li>Timings: <%= listing.openingHours || 'Usually 10am - 9pm' %></li>
+                <li>Bargaining is common and expected</li>
+                <li>Carry cash for small vendors</li>
+                <li>Closed on certain public holidays</li>
+              </ul>
+              <% } else if(listing.category === 'emergency') { %>
+              <h6><i class="fa-solid fa-stethoscope me-2" style="color:var(--raahi-secondary);"></i>Visit info</h6>
+              <ul class="raahi-know-list">
+                <li>Available: <%= listing.openingHours || '24/7' %></li>
+                <li>Carry valid ID and insurance documents</li>
+                <li>Emergency services available round the clock</li>
+                <li>Call ahead for appointments</li>
+              </ul>
+              <% } else if(listing.category === 'travel') { %>
+              <h6><i class="fa-solid fa-train me-2" style="color:var(--raahi-secondary);"></i>Travel info</h6>
+              <ul class="raahi-know-list">
+                <li>Timings: <%= listing.openingHours || '24/7' %></li>
+                <li>Carry valid ID for ticketing</li>
+                <li>Arrive 30 minutes before departure</li>
+                <li>Check schedule for delays</li>
+              </ul>
+              <% } %>
+            </div>
+          </div>
+
+          <!-- Safety & property -->
+          <div class="col-md-4">
+            <div class="raahi-know-card">
+              <h6><i class="fa-solid fa-shield-halved me-2" style="color:#22c55e;"></i>Safety & property</h6>
+              <ul class="raahi-know-list">
+                <% if(listing.category === 'stay') { %>
+                <li>Carbon monoxide alarm</li>
+                <li>Smoke alarm installed</li>
+                <li>Security camera on property</li>
+                <li>Safe neighbourhood</li>
+                <% } else if(listing.category === 'food') { %>
+                <li>FSSAI certified kitchen</li>
+                <li>Hygiene rating: A grade</li>
+                <li>Allergen info available on request</li>
+                <li>Safe drinking water provided</li>
+                <% } else if(listing.category === 'tourist') { %>
+                <li>Security personnel on site</li>
+                <li>First aid available</li>
+                <li>Beware of pickpockets in crowds</li>
+                <li>Emergency exits clearly marked</li>
+                <% } else if(listing.category === 'shopping') { %>
+                <li>CCTV surveillance in market</li>
+                <li>Beware of counterfeit goods</li>
+                <li>Keep belongings secure</li>
+                <li>Police post nearby</li>
+                <% } else if(listing.category === 'emergency') { %>
+                <li>Licensed medical professionals</li>
+                <li>Ambulance services available</li>
+                <li>Accredited facility</li>
+                <li>Emergency helpline: 112</li>
+                <% } else if(listing.category === 'travel') { %>
+                <li>Well-lit and monitored premises</li>
+                <li>Security personnel present</li>
+                <li>CCTV surveillance installed</li>
+                <li>Emergency helpline: 112</li>
+                <% } else { %>
+                <li>Well-lit and monitored premises</li>
+                <li>Security personnel present</li>
+                <li>Emergency contact available</li>
+                <li>Safe for solo travellers</li>
+                <% } %>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <hr>
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <div class="d-flex gap-2 align-items-center">
+          <!-- Save / Wishlist button -->
+          <% if(currUser) { %>
+          <button id="saveBtn" class="btn btn-sm raahi-save-btn"
+                  data-id="<%= listing._id %>"
+                  data-saved="<%= currUser && currUser.savedListings && currUser.savedListings.map(s=>s.toString()).includes(listing._id.toString()) ? 'true' : 'false' %>">
+            <i class="fa-<%= currUser && currUser.savedListings && currUser.savedListings.map(s=>s.toString()).includes(listing._id.toString()) ? 'solid' : 'regular' %> fa-heart"></i>
+            <span><%= currUser && currUser.savedListings && currUser.savedListings.map(s=>s.toString()).includes(listing._id.toString()) ? 'Saved' : 'Save' %></span>
+          </button>
+          <% } %>
+
+          <% if(currUser && currUser._id.equals(listing.owner._id)) { %>
+          <a href="/listings/<%= listing._id %>/edit">
+            <button class="btn btn-sm raahi-btn-secondary">Edit</button>
+          </a>
+          <form action="/listings/<%= listing._id %>?_method=DELETE" method="post">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+          <% } else if(listing.price === 0) { %>
+          <span class="badge rounded-pill" style="background:#dcfce7; color:#15803d; font-size:0.82rem; padding:6px 14px;">
+            <i class="fa-solid fa-door-open me-1"></i> Free Entry
+          </span>
+          <% } else if(listing.category === 'food') { %>
+          <!-- Food: no booking, just show menu info -->
+          <span class="badge rounded-pill" style="background:#ffedd5; color:#c2410c; font-size:0.82rem; padding:6px 14px;">
+            <i class="fa-solid fa-book-open me-1"></i> Walk-in / Call to reserve
+          </span>
+          <% if(listing.phone) { %>
+          <a href="tel:<%= listing.phone %>" class="btn btn-sm raahi-btn-primary px-3">
+            <i class="fa-solid fa-phone me-1"></i> Call Now
+          </a>
+          <% } %>
+          <% } else if(listing.category === 'shopping') { %>
+          <!-- Shopping: no booking needed -->
+          <span class="badge rounded-pill" style="background:#fce7f3; color:#9d174d; font-size:0.82rem; padding:6px 14px;">
+            <i class="fa-solid fa-store me-1"></i> Walk-in Welcome
+          </span>
+          <% } else if(listing.category === 'travel') { %>
+          <!-- Travel: directions -->
+          <a href="https://www.google.com/maps/search/<%= encodeURIComponent(listing.location + ' ' + listing.title) %>"
+             target="_blank" class="btn btn-sm raahi-btn-primary px-4">
+            <i class="fa-solid fa-diamond-turn-right me-1"></i> Get Directions
+          </a>
+          <% } else if(currUser) { %>
+          <a href="/listings/<%= listing._id %>/book" class="btn btn-sm raahi-btn-primary px-4">
+            <i class="fa-solid <%= cfg.ctaIcon %> me-1"></i> <%= cfg.ctaLabel %>
+          </a>
+          <% } else { %>
+          <a href="/login" class="btn btn-sm raahi-btn-primary px-4">
+            <i class="fa-solid <%= cfg.ctaIcon %> me-1"></i> Login to <%= cfg.ctaLabel %>
+          </a>
+          <% } %>
+        </div>
+      </div>
+
+      <hr>
+
+      <!-- Map -->
+      <div class="mb-5">
+        <h5 class="raahi-section-title">
+          <i class="fa-solid fa-map-location-dot" style="color:var(--raahi-primary);"></i>
+          Location
+        </h5>
+        <div id="map"
+             data-lat="<%= lat %>"
+             data-lng="<%= lng %>"
+             data-title="<%= listing.title %>"
+             data-location="<%= listing.location %>"
+             data-country="<%= listing.country %>"
+             data-price="<%= listing.price %>"
+             style="height:350px; border-radius:16px; border:2px solid #e9ecef;"></div>
+        <p class="text-muted mt-2" style="font-size:0.85rem;">
+          <i class="fa-solid fa-location-dot"></i>
+          <%= listing.location %>, <%= listing.country %>
+        </p>
+      </div>
+
+      <hr>
+
+      <!-- Nearby Places -->
+      <% if(nearbyPlaces && nearbyPlaces.length > 0) { %>
+      <div class="mb-5">
+        <h5 class="raahi-section-title">
+          <i class="fa-solid fa-location-crosshairs" style="color:var(--raahi-secondary);"></i>
+          Nearby Places
+          <span class="text-muted fs-6 fw-normal">(within 5km)</span>
+        </h5>
+
+        <!-- Horizontal scroll row -->
+        <div class="raahi-nearby-scroll">
+          <% for(let place of nearbyPlaces) { %>
+          <a href="/listings/<%= place._id %>" class="text-decoration-none text-dark raahi-nearby-card">
+            <div class="raahi-card card">
+              <div class="position-relative">
+                <img src="<%= place.image.url %>"
+                     alt="<%= place.title %>"
+                     style="height:130px; width:100%; object-fit:cover;">
+                <span class="raahi-badge badge-<%= place.category || 'stay' %> position-absolute top-0 start-0 m-1"
+                      style="font-size:0.65rem;">
+                  <%= place.category || 'stay' %>
+                </span>
+              </div>
+              <div class="card-body px-2 py-2">
+                <p class="fw-600 mb-0" style="font-size:0.82rem; font-family:'Poppins',sans-serif;
+                   white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                  <%= place.title %>
+                </p>
+                <p class="text-muted mb-0" style="font-size:0.75rem;">
+                  <i class="fa-solid fa-location-dot" style="color:var(--raahi-primary); font-size:0.7rem;"></i>
+                  <%= place.location %>
+                </p>
+                <% if(place.averageRating > 0) { %>
+                <p class="mb-0" style="font-size:0.75rem;">
+                  <i class="fa-solid fa-star" style="color:#f59e0b;"></i>
+                  <%= place.averageRating %>
+                </p>
+                <% } %>
+              </div>
+            </div>
+          </a>
+          <% } %>
+        </div>
+      </div>
+      <hr>
       <% } %>
-    </div>
 
-    <div class="col-8 offset-2">
-    <% if(currUser) { %>
-      <h4>Leave a Review</h4><br>
-      <div>
+      <!-- Review Form -->
+      <% if(currUser) { %>
+      <div class="mb-4">
+        <h5 class="raahi-section-title">Leave a Review</h5>
         <form action="/listings/<%= listing._id %>/reviews" method="post" class="needs-validation" novalidate>
-          <div class="col-4">
-            <label for="rating">Rating</label>
+          <div class="mb-3">
+            <label class="form-label">Rating</label>
             <fieldset class="starability-slot">
               <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="3" checked aria-label="No rating." />
               <input type="radio" id="first-rate1" name="review[rating]" value="1" />
@@ -72,57 +462,154 @@
               <label for="first-rate5" title="Amazing">5 stars</label>
             </fieldset>
           </div>
-          <br>
-          <div>
-            <label for="comment">Comment</label><br>
-            <textarea id="comment" name="review[comment]" rows="6" class="form-control" required></textarea>
-            <div class="invalid-feedback">Please write a comment for review</div>
+          <div class="mb-3">
+            <label for="comment" class="form-label">Comment</label>
+            <textarea id="comment" name="review[comment]" rows="4" class="form-control" required></textarea>
+            <div class="invalid-feedback">Please write a comment</div>
           </div>
-          <br><br>
-          <button type="submit" class="btn add-btn">Submit</button>
+          <button type="submit" class="btn raahi-btn-primary px-4">Submit Review</button>
         </form>
       </div>
-      <br><hr><br><br>
-    <% } %> 
-<% if(listing.review.length > 0 ) { %>   
-<h5>All Reviews</h5>
-<br>
-<div class="row">
-  <% for (let review of listing.review) { %>
-    <div class="col-md-6 mb-4">
-      <div class="card review-card h-100">
-        <div class="card-body">
-          <h6><b>@<%= review.author.username %> </b></h6>
-          <p class="starability-result" data-rating="<%= review.rating %>"></p>
-          <p class="card-text">
-            <%= review.comment %>
-          </p>
-          <form method="post"
-            action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
-            <button type="submit" class="btn btn-sm btn-dark">Delete</button>
-          </form>
+      <hr>
+      <% } %>
+
+      <!-- All Reviews -->
+      <% if(listing.review.length > 0) { %>
+      <div class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+          <h5 class="raahi-section-title mb-0">
+            Reviews
+            <span class="text-muted fs-6 fw-normal">(<%= listing.review.length %>)</span>
+          </h5>
+          <!-- Sort controls -->
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-secondary review-sort-btn active" data-sort="recent">Recent</button>
+            <button class="btn btn-sm btn-outline-secondary review-sort-btn" data-sort="helpful">Helpful</button>
+            <button class="btn btn-sm btn-outline-secondary review-sort-btn" data-sort="highest">Highest</button>
+          </div>
+        </div>
+
+        <div class="row g-3" id="reviewsContainer">
+          <% for(let review of listing.review) { %>
+          <div class="col-md-6 review-card-wrap"
+               data-rating="<%= review.rating %>"
+               data-helpful="<%= review.helpfulVotes || 0 %>"
+               data-date="<%= review.createdAt ? review.createdAt.getTime() : 0 %>">
+            <div class="card h-100" style="border-radius:12px; border:1px solid #e9ecef;">
+              <div class="card-body">
+                <!-- Reviewer header with avatar -->
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="raahi-review-avatar">
+                    <%= review.author.username.charAt(0).toUpperCase() %>
+                  </div>
+                  <div class="flex-grow-1">
+                    <h6 class="mb-0" style="font-family:'Poppins',sans-serif; font-weight:600;">
+                      <%= review.author.username.charAt(0).toUpperCase() + review.author.username.slice(1) %>
+                    </h6>
+                    <p class="starability-result mb-0" data-rating="<%= review.rating %>"></p>
+                  </div>
+                  <% if(review.createdAt) { %>
+                  <small class="text-muted" style="font-size:0.75rem; white-space:nowrap;">
+                    <%= new Date(review.createdAt).toLocaleDateString('en-IN', {month:'short', year:'numeric'}) %>
+                  </small>
+                  <% } %>
+                </div>
+
+                <p class="card-text text-muted mb-3" style="font-size:0.9rem; line-height:1.6;"><%= review.comment %></p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <!-- Helpful button -->
+                  <% if(currUser) { %>
+                  <button class="btn btn-sm raahi-helpful-btn"
+                          data-review-id="<%= review._id %>"
+                          data-listing-id="<%= listing._id %>"
+                          data-voted="<%= currUser && review.helpfulBy && review.helpfulBy.map(id=>id.toString()).includes(currUser._id.toString()) ? 'true' : 'false' %>">
+                    <i class="fa-<%= currUser && review.helpfulBy && review.helpfulBy.map(id=>id.toString()).includes(currUser._id.toString()) ? 'solid' : 'regular' %> fa-thumbs-up"></i>
+                    Helpful (<span class="helpful-count"><%= review.helpfulVotes || 0 %></span>)
+                  </button>
+                  <% } else { %>
+                  <span class="text-muted" style="font-size:0.8rem;">
+                    <i class="fa-regular fa-thumbs-up"></i> <%= review.helpfulVotes || 0 %> helpful
+                  </span>
+                  <% } %>
+
+                  <% if(currUser && currUser._id.equals(review.author._id)) { %>
+                  <form method="post"
+                        action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                  </form>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+          </div>
+          <% } %>
         </div>
       </div>
-    </div>
-  <% } %>
-    </div>
-   <% } %>  
-  </div>
+      <% } %>
 
-  <!-- Map Section - Before Footer -->
-  <div class="row mt-5">
-    <div class="col-8 offset-2">
-      <h5 class="mb-3">Location</h5>
-      <div class="map-container">
-        <div id="map" ></div>
-        <p class="text-muted mt-2 mb-0">
-          <small><i class="fas fa-map-marker-alt"></i><%= listing.location %>, <%= listing.country %></small>
-        </p>
-      </div>
     </div>
   </div>
-</body>  
+</div>
 
-  <script src="/js/map.js"></script>
+<script src="/js/map.js"></script>
+<script>
+// ── Save toggle ──────────────────────────────────────────────────────────
+const saveBtn = document.getElementById('saveBtn');
+if (saveBtn) {
+  saveBtn.addEventListener('click', async () => {
+    const id = saveBtn.dataset.id;
+    try {
+      const res = await fetch('/listings/' + id + '/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      });
+      const data = await res.json();
+      saveBtn.dataset.saved = data.saved ? 'true' : 'false';
+      saveBtn.innerHTML = data.saved
+        ? '<i class="fa-solid fa-heart"></i> <span>Saved</span>'
+        : '<i class="fa-regular fa-heart"></i> <span>Save</span>';
+      saveBtn.classList.toggle('raahi-save-btn--active', data.saved);
+    } catch (e) { console.error('Save error:', e); }
+  });
+}
 
+// ── Helpful vote toggle ──────────────────────────────────────────────────
+document.querySelectorAll('.raahi-helpful-btn').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const reviewId  = btn.dataset.reviewId;
+    const listingId = btn.dataset.listingId;
+    try {
+      const res = await fetch('/listings/' + listingId + '/reviews/' + reviewId + '/helpful', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      });
+      const data = await res.json();
+      btn.querySelector('.helpful-count').textContent = data.helpfulVotes;
+      btn.dataset.voted = data.voted ? 'true' : 'false';
+      btn.querySelector('i').className = data.voted ? 'fa-solid fa-thumbs-up' : 'fa-regular fa-thumbs-up';
+      btn.closest('.review-card-wrap').dataset.helpful = data.helpfulVotes;
+    } catch (e) { console.error('Helpful error:', e); }
+  });
+});
 
+// ── Review sort ──────────────────────────────────────────────────────────
+document.querySelectorAll('.review-sort-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.review-sort-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const container = document.getElementById('reviewsContainer');
+    const cards = Array.from(container.querySelectorAll('.review-card-wrap'));
+    const sort = btn.dataset.sort;
+
+    cards.sort((a, b) => {
+      if (sort === 'recent')  return Number(b.dataset.date)    - Number(a.dataset.date);
+      if (sort === 'helpful') return Number(b.dataset.helpful) - Number(a.dataset.helpful);
+      if (sort === 'highest') return Number(b.dataset.rating)  - Number(a.dataset.rating);
+      return 0;
+    });
+
+    cards.forEach(c => container.appendChild(c));
+  });
+});
+</script>
