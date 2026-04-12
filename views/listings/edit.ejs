@@ -1,56 +1,181 @@
 <% layout('layouts/boilerplate') -%>
-<body>
-    <div class="row"></div>
-    <div class="col-8 offset-2">
-    <br><br>
-    <h3>Edit Listing</h3> <br>
-    <form action="/listings/<%= listing._id %>?_method=PUT" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
-        <div>
-        <label for="title">Title:</label>
-        <input type="text" id="title" name="listing[title]" value="<%= listing.title %>" class="form-control" required>
-        <div class="valid-feedback">Title looks good!</div>
-        <div class="invalid-feedback">Please enter a valid Title</div><br>
+
+<div class="container py-4">
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2">
+      <h3 style="font-family:'Poppins',sans-serif; font-weight:700;">
+        <i class="fa-solid fa-pen" style="color:var(--raahi-primary);"></i>
+        Edit Listing
+      </h3>
+      <p class="text-muted mb-4">Update your place details on Raaही</p>
+
+      <form action="/listings/<%= listing._id %>?_method=PUT" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
+
+        <!-- Title -->
+        <div class="mb-3">
+          <label for="title" class="form-label fw-500">Title</label>
+          <input type="text" id="title" name="listing[title]" value="<%= listing.title %>" class="form-control" required>
+          <div class="invalid-feedback">Please enter a title</div>
         </div>
 
-        <div>
-        <label for="description">Description:</label>
-        <textarea id="description" name="listing[description]" class="form-control" required><%= listing.description %></textarea>
-        <div class="valid-feedback">Description looks good!</div>
-        <div class="invalid-feedback">Please enter a valid Description</div><br>
+        <!-- Description -->
+        <div class="mb-3">
+          <label for="description" class="form-label fw-500">Description</label>
+          <textarea id="description" name="listing[description]" class="form-control" rows="4" required><%= listing.description %></textarea>
+          <div class="invalid-feedback">Please enter a description</div>
         </div>
 
-        <div>
-            <p>Original Listing Image</p>
-            <img style="width: 250px;" src="<%= originalImageUrl %> " alt="Original Listing Image">
-        </div>
-        <br>
-        <div>
-        <label for="image">Upload New Image:</label>
-        <input type="file" id="image" name="listing[image][url]" value="<%= listing.image.url %>" placeholder="Enter image url" class="form-control" ><br>
+        <!-- Current Image -->
+        <div class="mb-3">
+          <label class="form-label fw-500">Current Image</label><br>
+          <img src="<%= originalImageUrl %>" alt="Current listing image" style="width:200px; border-radius:10px; object-fit:cover;">
         </div>
 
-        <div class="row">
-        <div class="col-md-4">
-        <label for="price">Price (INR):</label>
-        <input type="number" id="price" name="listing[price]" value="<%= listing.price %>" class="form-control" required>
-        <div class="invalid-feedback">Please enter a valid Price</div><br>
+        <!-- New Image -->
+        <div class="mb-3">
+          <label for="image" class="form-label fw-500">Upload New Image (optional)</label>
+          <input type="file" id="image" name="listing[image][url]" class="form-control">
         </div>
-        <div class="col-md-8">
-        <label for="country">Country:</label>
-        <input type="text" id="country" name="listing[country]" value="<%= listing.country %>" class="form-control" required>
-        <div class="invalid-feedback">Please Enter a valid County name</div><br>
-        </div>
-        </div>
-        <div>
-        <label for="location">Location:</label>
-        <input type="text" id="location" name="listing[location]" value="<%= listing.location %>"  class="form-control" required>
-        <div class="invalid-feedback">Please Enter a valid location </div>
-        </div>
-        <br>
-        <button type="submit" class="btn add-btn">Update Listing</button>
-        </div>
-        <br><br>
-    </form>
-  </body>
 
+        <!-- Category + Place Type -->
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label for="category" class="form-label fw-500">Category</label>
+            <select id="category" name="listing[category]" class="form-select">
+              <option value="stay"     <%= listing.category === 'stay'      ? 'selected' : '' %>>🏨 Stay</option>
+              <option value="food"     <%= listing.category === 'food'      ? 'selected' : '' %>>🍽️ Food</option>
+              <option value="tourist"  <%= listing.category === 'tourist'   ? 'selected' : '' %>>📸 Tourist Spot</option>
+              <option value="shopping" <%= listing.category === 'shopping'  ? 'selected' : '' %>>🛒 Shopping</option>
+              <option value="emergency"<%= listing.category === 'emergency' ? 'selected' : '' %>>🏥 Emergency</option>
+              <option value="travel"   <%= listing.category === 'travel'    ? 'selected' : '' %>>⛽ Travel Needs</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="placeType" class="form-label fw-500">Place Type</label>
+            <input type="text" id="placeType" name="listing[placeType]" value="<%= listing.placeType || '' %>" placeholder="e.g. cafe, homestay" class="form-control">
+          </div>
+        </div>
 
+        <!-- Price + Price Range + Opening Hours -->
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label for="price" class="form-label fw-500">Price (INR / night)</label>
+            <input type="number" id="price" name="listing[price]" value="<%= listing.price %>" class="form-control" required>
+            <div class="invalid-feedback">Please enter a valid price</div>
+          </div>
+          <div class="col-md-4">
+            <label for="priceRange" class="form-label fw-500">Price Range</label>
+            <select id="priceRange" name="listing[priceRange]" class="form-select">
+              <option value="budget"    <%= listing.priceRange === 'budget'    ? 'selected' : '' %>>Budget (₹)</option>
+              <option value="mid-range" <%= listing.priceRange === 'mid-range' ? 'selected' : '' %>>Mid-range (₹₹)</option>
+              <option value="luxury"    <%= listing.priceRange === 'luxury'    ? 'selected' : '' %>>Luxury (₹₹₹)</option>
+              <option value="free"      <%= listing.priceRange === 'free'      ? 'selected' : '' %>>Free</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="openingHours" class="form-label fw-500">Opening Hours</label>
+            <input type="text" id="openingHours" name="listing[openingHours]" value="<%= listing.openingHours || '' %>" placeholder="9am - 10pm" class="form-control">
+          </div>
+        </div>
+
+        <!-- Location + Country -->
+        <div class="row mb-3">
+          <div class="col-md-8">
+            <label for="location" class="form-label fw-500">Location</label>
+            <input type="text" id="location" name="listing[location]" value="<%= listing.location %>" class="form-control" required>
+            <div class="invalid-feedback">Please enter a location</div>
+          </div>
+          <div class="col-md-4">
+            <label for="country" class="form-label fw-500">Country</label>
+            <input type="text" id="country" name="listing[country]" value="<%= listing.country %>" class="form-control" required>
+            <div class="invalid-feedback">Please enter a country</div>
+          </div>
+        </div>
+
+        <!-- Phone + Website -->
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label for="phone" class="form-label fw-500">Phone (optional)</label>
+            <input type="text" id="phone" name="listing[phone]" value="<%= listing.phone || '' %>" class="form-control">
+          </div>
+          <div class="col-md-6">
+            <label for="website" class="form-label fw-500">Website (optional)</label>
+            <input type="text" id="website" name="listing[website]" value="<%= listing.website || '' %>" class="form-control">
+          </div>
+        </div>
+
+        <!-- Amenities -->
+        <div class="mb-4">
+          <label class="form-label fw-500">Amenities</label>
+          <div class="d-flex flex-wrap gap-2">
+            <% ['WiFi', 'Parking', 'AC', 'Pet-friendly', 'Pool', 'Breakfast', 'Kitchen', 'TV'].forEach(a => { %>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="listing[amenities]" value="<%= a %>"
+                id="amenity-<%= a %>" <%= listing.amenities && listing.amenities.includes(a) ? 'checked' : '' %>>
+              <label class="form-check-label" for="amenity-<%= a %>"><%= a %></label>
+            </div>
+            <% }) %>
+          </div>
+        </div>
+
+        <!-- Map preview -->
+        <div class="mb-4">
+          <label class="form-label fw-500">Location Preview</label>
+          <div id="editListingMap" style="height:250px; border-radius:12px; border:1px solid #ddd;"></div>
+          <small class="text-muted">Updates when you change location/country</small>
+        </div>
+
+        <button type="submit" class="btn raahi-btn-primary px-5 py-2">
+          <i class="fa-solid fa-floppy-disk me-1"></i> Update Listing
+        </button>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const existingLat = <%= lat %>;
+  const existingLng = <%= lng %>;
+
+  const editListingMap = L.map('editListingMap').setView(
+    [existingLat || 20.5937, existingLng || 78.9629],
+    existingLat !== 0 ? 13 : 5
+  );
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+  }).addTo(editListingMap);
+
+  let currentMarker = null;
+  if (existingLat !== 0 && existingLng !== 0) {
+    currentMarker = L.marker([existingLat, existingLng]).addTo(editListingMap)
+      .bindPopup('<b><%= listing.title %></b>').openPopup();
+  }
+
+  window.updateMapLocation = async function () {
+    const location = document.getElementById('location').value;
+    const country = document.getElementById('country').value;
+    if (!location || !country) return;
+    try {
+      const res = await fetch(
+        `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(location + ', ' + country)}&limit=1`,
+        { headers: { 'User-Agent': 'Raahi/1.0', 'Accept': 'application/json' } }
+      );
+      const data = await res.json();
+      if (data && data.length > 0) {
+        const lat = parseFloat(data[0].lat);
+        const lng = parseFloat(data[0].lon);
+        editListingMap.setView([lat, lng], 13);
+        if (currentMarker) editListingMap.removeLayer(currentMarker);
+        currentMarker = L.marker([lat, lng]).addTo(editListingMap)
+          .bindPopup(`<b>${location}</b><br>${country}`).openPopup();
+      }
+    } catch (e) { console.error('Geocoding error:', e); }
+  };
+
+  document.getElementById('location').addEventListener('blur', updateMapLocation);
+  document.getElementById('country').addEventListener('blur', updateMapLocation);
+});
+</script>
