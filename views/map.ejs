@@ -1,0 +1,43 @@
+<% layout('layouts/boilerplate') -%>
+
+<!-- Full-screen map layout: sidebar + map -->
+<div class="raahi-map-page">
+
+  <!-- Sidebar -->
+  <aside class="raahi-map-sidebar" id="mapSidebar">
+    <div class="raahi-map-sidebar-header">
+      <h6 class="mb-0" style="font-family:'Poppins',sans-serif; font-weight:700;">
+        <i class="fa-solid fa-map-location-dot" style="color:var(--raahi-primary);"></i>
+        Explore Map
+      </h6>
+      <span id="listingCount" class="badge rounded-pill" style="background:var(--raahi-primary);">0</span>
+    </div>
+
+    <!-- Category filter pills -->
+    <div class="raahi-map-cats">
+      <button class="raahi-cat-pill active" data-cat="all">All</button>
+      <button class="raahi-cat-pill" data-cat="stay">🏨 Stay</button>
+      <button class="raahi-cat-pill" data-cat="food">🍽️ Food</button>
+      <button class="raahi-cat-pill" data-cat="tourist">📸 Tourist</button>
+      <button class="raahi-cat-pill" data-cat="shopping">🛒 Shopping</button>
+      <button class="raahi-cat-pill" data-cat="emergency">🏥 Emergency</button>
+      <button class="raahi-cat-pill" data-cat="travel">⛽ Travel</button>
+    </div>
+
+    <!-- Listing cards list -->
+    <div class="raahi-map-list" id="mapListings">
+      <!-- Populated by JS -->
+    </div>
+  </aside>
+
+  <!-- Map container -->
+  <div class="raahi-map-container" id="fullMap"></div>
+
+</div>
+
+<!-- Pass listings data safely via a hidden element -->
+<script id="listingsData" type="application/json">
+  <%- listingsJson %>
+</script>
+
+<script src="/js/fullmap.js"></script>
