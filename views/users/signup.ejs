@@ -1,34 +1,43 @@
 <% layout('layouts/boilerplate') -%>
-<body>
-  <div class="row">
-    <div class="col-6 offset-3">
-      <br /><br />
-      <h3>Signup on Airbnb</h3>
-      <br />
-      <form action="/signup" method="post" class="needs-validation" novalidate >
-        <div>
-          <label for="username">Username:</label>
-          <input type="text" id="username" name="username" class="form-control" required/>
-          <div class="valid-feedback">Looks good!</div>
-          <div class="invalid-feedback">Enter a valid Username</div>
-          <br />
-        </div>
-        <div>
-          <label for="email">Email:</label>
-          <input type="email" id="email" name="email" class="form-control" required/>
-            <div class="invalid-feedback">Enter a valid Email</div>
-          <br />
-        </div>
-        <div>
-          <label for="password">Password:</label>
-          <input type="password" id="password" name="password" class="form-control" required/>
-            <div class="invalid-feedback">Password is required</div>
-          <br />
-        </div>
-        <br>
-        <button type="submit" class="btn add-btn">Signup</button>
-        <br><br>
-      </form>
+
+<div class="raahi-auth-wrap">
+  <div class="raahi-auth-card">
+    <div class="raahi-auth-header">
+      <i class="fa-solid fa-compass" style="color:var(--raahi-secondary); font-size:2rem;"></i>
+      <h3>Join Raaही</h3>
+      <p class="text-muted">Create your travel companion account</p>
     </div>
+
+    <form action="/signup" method="post" class="needs-validation" novalidate>
+      <div class="mb-3">
+        <label for="username" class="form-label fw-500">Username</label>
+        <input type="text" id="username" name="username" class="form-control raahi-input"
+               placeholder="traveller_123" required autocomplete="username">
+        <div class="invalid-feedback">Please choose a username</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label fw-500">Email</label>
+        <input type="email" id="email" name="email" class="form-control raahi-input"
+               placeholder="you@example.com" required autocomplete="email">
+        <div class="invalid-feedback">Please enter a valid email</div>
+      </div>
+
+      <div class="mb-4">
+        <label for="password" class="form-label fw-500">Password</label>
+        <input type="password" id="password" name="password" class="form-control raahi-input"
+               placeholder="Min. 6 characters" required minlength="6" autocomplete="new-password">
+        <div class="invalid-feedback">Password must be at least 6 characters</div>
+      </div>
+
+      <button type="submit" class="btn raahi-btn-primary w-100 py-2">
+        Create Account
+      </button>
+    </form>
+
+    <p class="text-center mt-3 text-muted" style="font-size:0.9rem;">
+      Already have an account?
+      <a href="/login" style="color:var(--raahi-primary); font-weight:600;">Log in</a>
+    </p>
   </div>
-</body>
+</div>
