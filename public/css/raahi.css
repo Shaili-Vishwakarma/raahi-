@@ -1,0 +1,1087 @@
+/* =============================================
+   Raaही - Brand CSS
+   Primary:    #FF6B35 (Sunset Orange)
+   Secondary:  #2EC4B6 (Ocean Teal)
+   Background: #FAFAF8 (Warm White)
+   Text:       #1A1A2E (Deep Navy)
+============================================= */
+
+:root {
+    --raahi-primary:    #FF6B35;
+    --raahi-secondary:  #2EC4B6;
+    --raahi-bg:         #FAFAF8;
+    --raahi-text:       #1A1A2E;
+    --raahi-muted:      #6c757d;
+    --raahi-card-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    --raahi-card-hover-shadow: 0 8px 28px rgba(0,0,0,0.15);
+}
+
+/* ---- Base ---- */
+body {
+    background-color: var(--raahi-bg) !important;
+    color: var(--raahi-text) !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+h1, h2, h3, h4, h5, h6,
+.raahi-brand, .raahi-brand-text {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* ---- Navbar ---- */
+.raahi-navbar {
+    background-color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.raahi-brand {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 1.6rem !important;
+    font-weight: 700 !important;
+    color: var(--raahi-primary) !important;
+    text-decoration: none !important;
+    letter-spacing: -0.5px;
+}
+
+.raahi-brand i {
+    color: var(--raahi-secondary);
+}
+
+/* ---- Buttons ---- */
+.raahi-btn-primary {
+    background-color: var(--raahi-primary) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 50px !important;
+    font-weight: 500;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.raahi-btn-primary:hover {
+    background-color: #e85a24 !important;
+    transform: translateY(-1px);
+}
+
+.raahi-btn-secondary {
+    background-color: var(--raahi-secondary) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 50px !important;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.raahi-btn-secondary:hover {
+    background-color: #25a99e !important;
+}
+
+/* ---- Category Badge ---- */
+.raahi-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-stay      { background-color: #dbeafe; color: #1d4ed8; }
+.badge-food      { background-color: #ffedd5; color: #c2410c; }
+.badge-tourist   { background-color: #dcfce7; color: #15803d; }
+.badge-shopping  { background-color: #fce7f3; color: #9d174d; }
+.badge-emergency { background-color: #fee2e2; color: #b91c1c; }
+.badge-travel    { background-color: #ede9fe; color: #6d28d9; }
+
+/* ---- Price Range ---- */
+.price-range {
+    font-size: 0.8rem;
+    color: var(--raahi-muted);
+    font-weight: 500;
+}
+
+/* ---- Verified Badge ---- */
+.verified-badge {
+    color: var(--raahi-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* ---- Cards ---- */
+.raahi-card {
+    border: none !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+    box-shadow: var(--raahi-card-shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    background: #fff;
+}
+
+.raahi-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--raahi-card-hover-shadow);
+}
+
+.raahi-card .card-img-top {
+    border-radius: 0 !important;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* ---- Footer ---- */
+.raahi-footer {
+    background-color: #ffffff;
+    border-top: 1px solid #e9ecef;
+}
+
+.raahi-footer-brand {
+    text-align: center;
+}
+
+.raahi-brand-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--raahi-primary);
+}
+
+.raahi-brand-text i {
+    color: var(--raahi-secondary);
+}
+
+.raahi-tagline {
+    font-size: 0.9rem;
+    color: var(--raahi-muted);
+    font-style: italic;
+    margin: 4px 0 0 0;
+}
+
+.f-foot-socials a {
+    color: #484848;
+    font-size: 1.4rem;
+    margin: 0 0.5rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.f-foot-socials a:hover {
+    color: var(--raahi-primary);
+}
+
+.f-foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+}
+
+.f-foot-links a {
+    text-decoration: none !important;
+    color: #484848 !important;
+}
+
+.f-foot-links a:hover {
+    color: var(--raahi-primary) !important;
+}
+
+/* ---- Flash messages ---- */
+.alert {
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ---- Forms ---- */
+.form-control:focus {
+    border-color: var(--raahi-primary);
+    box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.2);
+}
+
+/* ---- Section headings ---- */
+.raahi-section-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    color: var(--raahi-text);
+    margin-bottom: 1.5rem;
+}
+
+/* ---- Smooth page feel ---- */
+a {
+    transition: color 0.15s ease;
+}
+
+/* ---- Info chips (show page) ---- */
+.raahi-info-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    color: var(--raahi-text);
+}
+
+.raahi-info-chip i {
+    color: var(--raahi-primary);
+    width: 16px;
+    text-align: center;
+}
+
+/* ---- Filter bar ---- */
+.raahi-filter-wrap {
+    background: #fff;
+    z-index: 100;
+}
+
+/* ---- fw-500 utility ---- */
+.fw-500 { font-weight: 500; }
+.fw-600 { font-weight: 600; }
+
+/* ---- Active filter icon ---- */
+.filter-icons.filter-active {
+    opacity: 1 !important;
+    color: var(--raahi-primary);
+    border-bottom: 2px solid var(--raahi-primary);
+    padding-bottom: 2px;
+}
+
+.filter-icons.filter-active i,
+.filter-icons.filter-active p {
+    color: var(--raahi-primary) !important;
+}
+
+/* filter-icons as links */
+.filter-icons {
+    color: #484848;
+    text-decoration: none !important;
+}
+
+.filter-icons:hover {
+    color: var(--raahi-primary);
+}
+
+/* ---- Dashboard ---- */
+.raahi-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--raahi-primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.raahi-stat-card {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.raahi-stat-card i  { font-size: 1.6rem; margin-bottom: 8px; display: block; }
+.raahi-stat-card h4 { font-family: 'Poppins', sans-serif; font-weight: 700; margin: 0; }
+.raahi-stat-card p  { color: var(--raahi-muted); font-size: 0.85rem; margin: 0; }
+
+.raahi-empty-state {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    color: var(--raahi-muted);
+}
+
+/* ---- Save button ---- */
+.raahi-save-btn {
+    border: 1.5px solid #e2e8f0;
+    border-radius: 50px;
+    padding: 6px 16px;
+    background: #fff;
+    color: #64748b;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.raahi-save-btn:hover,
+.raahi-save-btn--active {
+    border-color: #ef4444;
+    color: #ef4444;
+    background: #fff5f5;
+}
+
+.raahi-save-btn--active i { color: #ef4444; }
+
+/* ---- Nearby Places horizontal scroll ---- */
+.raahi-nearby-scroll {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+
+.raahi-nearby-scroll::-webkit-scrollbar {
+    height: 4px;
+}
+
+.raahi-nearby-scroll::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.raahi-nearby-scroll::-webkit-scrollbar-thumb {
+    background: var(--raahi-primary);
+    border-radius: 4px;
+}
+
+.raahi-nearby-card {
+    flex: 0 0 180px;
+    scroll-snap-align: start;
+}
+
+.raahi-nearby-card .raahi-card {
+    height: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.raahi-nearby-card:hover .raahi-card {
+    transform: translateY(-4px);
+    box-shadow: var(--raahi-card-hover-shadow);
+}
+
+/* ============================================
+   Full-Screen Map Page  (/map)
+============================================ */
+.raahi-map-page {
+    display: flex;
+    height: calc(100vh - 64px);   /* full height minus navbar */
+    overflow: hidden;
+}
+
+/* Override container padding for map page */
+.raahi-map-page ~ * { display: none; }
+
+/* Sidebar */
+.raahi-map-sidebar {
+    width: 340px;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-right: 1px solid #e9ecef;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.raahi-map-sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid #e9ecef;
+    flex-shrink: 0;
+}
+
+/* Category pills */
+.raahi-map-cats {
+    display: flex;
+    gap: 6px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    flex-shrink: 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.raahi-map-cats::-webkit-scrollbar { display: none; }
+
+.raahi-cat-pill {
+    flex: 0 0 auto;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 50px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    background: #fff;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+
+.raahi-cat-pill:hover,
+.raahi-cat-pill.active {
+    background: var(--raahi-primary);
+    border-color: var(--raahi-primary);
+    color: #fff;
+}
+
+/* Listing list */
+.raahi-map-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.raahi-map-list::-webkit-scrollbar { width: 4px; }
+.raahi-map-list::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+/* Sidebar listing card */
+.raahi-map-card {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    border: 1.5px solid transparent;
+    margin-bottom: 6px;
+}
+
+.raahi-map-card:hover { background: #f8fafc; }
+.raahi-map-card.active {
+    background: #fff7f5;
+    border-color: var(--raahi-primary);
+}
+
+.raahi-map-card img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.raahi-map-card-body { flex: 1; min-width: 0; }
+
+.raahi-map-card-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin: 3px 0 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.raahi-map-card-loc {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin: 0 0 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.raahi-map-card-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--raahi-text);
+}
+
+.raahi-map-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: #94a3b8;
+}
+
+.raahi-map-empty i { font-size: 2rem; margin-bottom: 8px; display: block; }
+
+/* Map container */
+.raahi-map-container {
+    flex: 1;
+    z-index: 1;
+}
+
+/* Mobile: stack sidebar below map */
+@media (max-width: 768px) {
+    .raahi-map-page { flex-direction: column; }
+    .raahi-map-sidebar {
+        width: 100%;
+        height: 45vh;
+        border-right: none;
+        border-top: 1px solid #e9ecef;
+        order: 2;
+    }
+    .raahi-map-container {
+        height: 55vh;
+        order: 1;
+    }
+}
+
+/* ============================================
+   Smart Search Bar
+============================================ */
+.raahi-search-form {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 50px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    max-width: 480px;
+    width: 100%;
+}
+
+.raahi-search-form:focus-within {
+    border-color: var(--raahi-primary);
+    box-shadow: 0 2px 12px rgba(255,107,53,0.15);
+}
+
+.raahi-search-select {
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 8px 10px 8px 14px;
+    font-size: 0.82rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--raahi-text);
+    cursor: pointer;
+    max-width: 110px;
+}
+
+.raahi-search-divider {
+    width: 1px;
+    height: 20px;
+    background: #e2e8f0;
+    flex-shrink: 0;
+}
+
+.raahi-search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+    font-family: 'Inter', sans-serif;
+    background: transparent;
+    min-width: 0;
+}
+
+.raahi-geo-btn {
+    border: none;
+    background: transparent;
+    padding: 8px 8px;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: color 0.15s ease;
+    flex-shrink: 0;
+}
+
+.raahi-geo-btn:hover { color: var(--raahi-secondary); }
+
+.raahi-search-submit {
+    border: none;
+    background: var(--raahi-primary);
+    color: #fff;
+    padding: 9px 16px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: background 0.15s ease;
+    flex-shrink: 0;
+}
+
+.raahi-search-submit:hover { background: #e85a24; }
+
+@media (max-width: 768px) {
+    .raahi-search-form { max-width: 100%; }
+    .raahi-search-select { max-width: 80px; font-size: 0.75rem; }
+}
+
+/* ============================================
+   Mobile Bottom Navigation
+============================================ */
+.raahi-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: #fff;
+    border-top: 1px solid #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 1000;
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+}
+
+.raahi-bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.65rem;
+    font-family: 'Inter', sans-serif;
+    flex: 1;
+    padding: 6px 0;
+    transition: color 0.15s ease;
+}
+
+.raahi-bottom-nav-item i { font-size: 1.2rem; }
+
+.raahi-bottom-nav-item:hover,
+.raahi-bottom-nav-item.active {
+    color: var(--raahi-primary);
+}
+
+/* Center "+" button */
+.raahi-bottom-nav-center {
+    background: var(--raahi-primary);
+    color: #fff !important;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(255,107,53,0.4);
+}
+
+.raahi-bottom-nav-center i { font-size: 1.3rem; }
+
+/* Add bottom padding on mobile so content isn't hidden behind nav */
+@media (max-width: 767px) {
+    body { padding-bottom: 70px; }
+}
+
+/* ── Helpful vote button ── */
+.raahi-helpful-btn {
+    border: 1.5px solid #e2e8f0;
+    border-radius: 50px;
+    padding: 4px 12px;
+    background: #fff;
+    color: #64748b;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s ease;
+}
+
+.raahi-helpful-btn:hover,
+.raahi-helpful-btn[data-voted="true"] {
+    border-color: var(--raahi-secondary);
+    color: var(--raahi-secondary);
+    background: #f0fdfa;
+}
+
+/* ── Review sort buttons ── */
+.review-sort-btn.active {
+    background: var(--raahi-primary);
+    border-color: var(--raahi-primary);
+    color: #fff;
+}
+
+/* ============================================
+   Auth Pages
+============================================ */
+.raahi-auth-wrap {
+    min-height: calc(100vh - 140px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.raahi-auth-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    border: 1px solid #e9ecef;
+}
+
+.raahi-auth-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.raahi-auth-header h3 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    margin: 0.5rem 0 0.25rem;
+}
+
+.raahi-input {
+    border-radius: 10px !important;
+    border: 1.5px solid #e2e8f0 !important;
+    padding: 10px 14px !important;
+    font-size: 0.9rem;
+    transition: border-color 0.2s ease;
+}
+
+.raahi-input:focus {
+    border-color: var(--raahi-primary) !important;
+    box-shadow: 0 0 0 3px rgba(255,107,53,0.12) !important;
+}
+
+/* ============================================
+   Pagination
+============================================ */
+.page-link {
+    border-radius: 8px !important;
+    margin: 0 2px;
+    border: 1.5px solid #e2e8f0;
+    color: var(--raahi-text);
+    font-size: 0.88rem;
+    padding: 6px 12px;
+}
+
+.page-item.active .page-link {
+    background: var(--raahi-primary) !important;
+    border-color: var(--raahi-primary) !important;
+    color: #fff;
+}
+
+.page-link:hover {
+    background: #f8fafc;
+    border-color: var(--raahi-primary);
+    color: var(--raahi-primary);
+}
+
+/* ============================================
+   Dashboard Tabs
+============================================ */
+.raahi-dash-tabs {
+    display: flex;
+    gap: 8px;
+    border-bottom: 2px solid #e9ecef;
+    margin-bottom: 2rem;
+    overflow-x: auto;
+}
+
+.raahi-dash-tab {
+    border: none;
+    background: none;
+    padding: 10px 20px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: #64748b;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+
+.raahi-dash-tab:hover { color: var(--raahi-primary); }
+
+.raahi-dash-tab.active {
+    color: var(--raahi-primary);
+    border-bottom-color: var(--raahi-primary);
+}
+
+/* ============================================
+   Multi-step Form
+============================================ */
+.step-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 2rem;
+}
+
+.step-indicator {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.2s ease;
+}
+
+.step-indicator.active {
+    background: var(--raahi-primary);
+    color: #fff;
+}
+
+.step-indicator.done {
+    background: var(--raahi-secondary);
+    color: #fff;
+}
+
+/* Views counter on show page */
+.raahi-views-count {
+    font-size: 0.8rem;
+    color: var(--raahi-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ── Footer links & socials ── */
+.raahi-social-link {
+    color: #484848;
+    font-size: 1.4rem;
+    margin: 0 0.4rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+.raahi-social-link:hover { color: var(--raahi-primary); }
+
+.raahi-footer-link {
+    color: #484848;
+    text-decoration: none;
+    margin: 0 0.75rem;
+    font-size: 0.88rem;
+    transition: color 0.15s ease;
+}
+.raahi-footer-link:hover { color: var(--raahi-primary); }
+
+/* ============================================
+   Booking Page
+============================================ */
+.raahi-booking-card {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+.raahi-booking-summary {
+    position: sticky;
+    top: 80px;
+}
+
+/* ── Calendar ── */
+.raahi-cal { font-family: 'Inter', sans-serif; }
+
+.raahi-cal-header {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    text-align: center;
+    margin-bottom: 12px;
+    color: var(--raahi-text);
+}
+
+.raahi-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.raahi-cal-day-name {
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #94a3b8;
+    padding: 4px 0;
+}
+
+.raahi-cal-date {
+    text-align: center;
+    padding: 8px 4px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+    color: var(--raahi-text);
+}
+
+.raahi-cal-date:hover:not(.cal-past):not(.cal-booked) {
+    background: #ffedd5;
+    color: var(--raahi-primary);
+}
+
+.cal-past {
+    color: #cbd5e1;
+    cursor: not-allowed;
+}
+
+.cal-booked {
+    background: #fee2e2;
+    color: #b91c1c;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+.cal-selected {
+    background: var(--raahi-primary) !important;
+    color: #fff !important;
+    font-weight: 700;
+    border-radius: 8px;
+}
+
+.cal-in-range {
+    background: #ffedd5;
+    color: var(--raahi-primary);
+    border-radius: 0;
+}
+
+/* ============================================
+   Toast Flash Messages
+============================================ */
+.raahi-toast {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    z-index: 9999;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.raahi-toast-show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.raahi-toast-success {
+    background: #1a1a2e;
+    color: #fff;
+}
+
+.raahi-toast-success i { color: #22c55e; }
+
+.raahi-toast-error {
+    background: #1a1a2e;
+    color: #fff;
+}
+
+.raahi-toast-error i { color: #ef4444; }
+
+/* ============================================
+   Show Page — Amenities, Host, Things to Know
+============================================ */
+
+/* Amenity rows */
+.raahi-amenity-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    font-family: 'Inter', sans-serif;
+    background: #fff;
+}
+
+.raahi-amenity-row i {
+    color: var(--raahi-primary);
+    width: 18px;
+    text-align: center;
+    font-size: 1rem;
+}
+
+.raahi-amenity-unavailable {
+    opacity: 0.4;
+    text-decoration: line-through;
+}
+
+.raahi-amenity-unavailable i { color: #94a3b8; }
+
+/* Host card */
+.raahi-host-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: #f8fafc;
+    border: 1px solid #e9ecef;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.raahi-host-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--raahi-primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* Things to know */
+.raahi-know-card {
+    background: #f8fafc;
+    border: 1px solid #e9ecef;
+    border-radius: 14px;
+    padding: 16px;
+    height: 100%;
+}
+
+.raahi-know-card h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.raahi-know-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.raahi-know-list li {
+    font-size: 0.84rem;
+    color: #475569;
+    padding: 4px 0;
+    border-bottom: 1px solid #e9ecef;
+    font-family: 'Inter', sans-serif;
+}
+
+.raahi-know-list li:last-child { border-bottom: none; }
+
+/* ── Review avatar ── */
+.raahi-review-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--raahi-primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    flex-shrink: 0;
+}
