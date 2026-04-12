@@ -1,12 +1,9 @@
 body {
   font-family: "Plus Jakarta Sans", sans-serif !important;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
 }
-.container {
-    margin: 0 auto 0 !important;
-    flex:1;
+.container, .container-fluid {
+    flex: 1;
 }
 .navbar {
     height: 5.2rem;
@@ -29,13 +26,13 @@ body {
     color: #1d1d1d !important;
 }
 .f-foot {
-    height: 8rem;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    font-size: 1rem;
-    flex-direction: column;
+    text-align: center;
     gap: 0.8rem;
+    padding: 1.5rem 0;
 }
 .f-foot-socials i {
     font-size: 1.5rem;
@@ -49,7 +46,6 @@ body {
 .f-foot-links a {
     text-decoration: none !important;
     color: #484848 !important;
-    margin-right: 1.5rem;
 }
 
 /* cards */
@@ -203,8 +199,17 @@ body {
 
 .filter {
   display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 0.5rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.filter::-webkit-scrollbar {
+  display: none;
 }
 
 .filter-icons {
@@ -212,6 +217,7 @@ body {
   opacity: 0.75;
   cursor: pointer;
   min-width: 70px;
+  flex: 0 0 auto;
 }
 
 .filter-icons:hover {
