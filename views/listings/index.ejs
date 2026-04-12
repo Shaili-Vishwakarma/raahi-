@@ -1,60 +1,243 @@
-<% layout('layouts/boilerplate') -%>  
-<body class="mt-3">
-  <br><br>
-  <div>
-    <div class="filter">
-      <div class="filter-icons"><i class="fa-solid fa-fire"></i><p>Trending</p></div>
-      <div class="filter-icons"><i class="fa-solid fa-bed"></i><p>Rooms</p></div>
-      <div class="filter-icons"><i class="fa-solid fa-mountain-city"></i><p>Iconic Cities</p></div>
-      <div class="filter-icons"><i class="fa-solid fa-mountain"></i><p>Mountains</p></div>
-      <div class="filter-icons"><i class="fa-brands fa-fort-awesome"></i><p>Castles</p></div>
-      <div class="filter-icons"><i class="fa-solid fa-person-swimming"></i><p>Pools</p></div>
-      <div class="filter-icons"><i class="fa-solid fa-hat-cowboy-side"></i><p>Farms</p></div>
-      <div class="filter-icons"><i class="fa-solid fa-campground"></i><p>Camping</p></div>
-      <div class="filter-icons"><i class="fa-solid fa-umbrella-beach"></i><p>Beach</p></div>
-      <div class="filter-icons"><i class="fa-solid fa-place-of-worship"></i><p>Temples</p></div>
-      <div class="filter-icons"><i class="fa-regular fa-snowflake"></i><p>Arctic</p></div>
-      <div class="filter-icons"><i class="fa-solid fa-igloo"></i><p>Domes</p></div>
-      <div class="filter-icons"><i class="fa-solid fa-ferry"></i><p>Boats</p></div>
-      <div class="tax-toggle">
-        <div class="form-check-reverse form-switch">
-          <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
-          <label class="form-check-label" for="switchCheckDefault">Display total after taxes</label>
-        </div>
-      </div>
-    </div>
-  </div>
-  <br><br>
-<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3">
-  <% for(let listing of listings ) { %>
-    <a href="/listings/<%= listing._id %>" class="listing-link">
-  <div class="card" style="width: 20rem">
-    <img src="<%= listing.image.url %>" class="card-img-top" alt="listing-image" />
-      <div class="card-img-overlay"></div>
-    <div class="card-body">
-      <p class="card-text">
-        <b><%= listing.title %></b> <br>
-        <small><%= listing.location %>, <%= listing.country %> <br>
-        Price: &#8377;<%= listing.price.toLocaleString("en-IN") %> / night</small>
-        <i class="tax-info"><small>&nbsp;&nbsp; + 18% GST</small></i>
-      </p>
-    </div>
-  </div>
+<% layout('layouts/boilerplate') -%>
+
+<style>
+  /* Scoped to this page only */
+  .filter-bar-outer {
+    overflow-x: auto;
+    background: #fff;
+    border-bottom: 1px solid #e9ecef;
+    position: sticky;
+    top: 64px;
+    z-index: 100;
+    padding: 0;
+  }
+  .filter-bar-outer::-webkit-scrollbar { display: none; }
+
+  .filter-bar {
+    display: inline-flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 16px;
+    min-width: 100%;
+    justify-content: center;
+  }  .filter-icon-btn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    flex: 0 0 auto;
+    min-width: 60px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #555;
+    font-size: 0.72rem;
+    font-family: 'Inter', sans-serif;
+    opacity: 0.75;
+    transition: opacity 0.15s, color 0.15s;
+    border-bottom: 2px solid transparent;
+  }
+  .filter-icon-btn i { font-size: 1.2rem; }
+  .filter-icon-btn:hover { opacity: 1; color: #FF6B35; }
+  .filter-icon-btn.active {
+    opacity: 1;
+    color: #FF6B35;
+    border-bottom-color: #FF6B35;
+  }
+
+  .tax-pill {
+    flex: 0 0 auto;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 5px 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    background: #fff;
+  }
+</style>
+
+<!-- ── Filter Bar ─────────────────────────────────────────────────── -->
+<div class="filter-bar-outer">
+  <div class="filter-bar">
+  <a href="/listings?category=all"
+     class="filter-icon-btn <%= category === 'all' && !search ? 'active' : '' %>">
+    <i class="fa-solid fa-border-all"></i><span>All</span>
   </a>
-    <% }; %>
+  <a href="/listings?category=stay"
+     class="filter-icon-btn <%= category === 'stay' ? 'active' : '' %>">
+    <i class="fa-solid fa-bed"></i><span>Stay</span>
+  </a>
+  <a href="/listings?category=food"
+     class="filter-icon-btn <%= category === 'food' ? 'active' : '' %>">
+    <i class="fa-solid fa-utensils"></i><span>Food</span>
+  </a>
+  <a href="/listings?category=tourist"
+     class="filter-icon-btn <%= category === 'tourist' ? 'active' : '' %>">
+    <i class="fa-solid fa-camera"></i><span>Tourist</span>
+  </a>
+  <a href="/listings?category=shopping"
+     class="filter-icon-btn <%= category === 'shopping' ? 'active' : '' %>">
+    <i class="fa-solid fa-bag-shopping"></i><span>Shopping</span>
+  </a>
+  <a href="/listings?category=emergency"
+     class="filter-icon-btn <%= category === 'emergency' ? 'active' : '' %>">
+    <i class="fa-solid fa-kit-medical"></i><span>Emergency</span>
+  </a>
+  <a href="/listings?category=travel"
+     class="filter-icon-btn <%= category === 'travel' ? 'active' : '' %>">
+    <i class="fa-solid fa-train"></i><span>Travel</span>
+  </a>
+  <a href="/listings?search=mountain"
+     class="filter-icon-btn <%= search === 'mountain' ? 'active' : '' %>">
+    <i class="fa-solid fa-mountain"></i><span>Mountains</span>
+  </a>
+  <a href="/listings?search=beach"
+     class="filter-icon-btn <%= search === 'beach' ? 'active' : '' %>">
+    <i class="fa-solid fa-umbrella-beach"></i><span>Beach</span>
+  </a>
+  <a href="/listings?search=camping"
+     class="filter-icon-btn <%= search === 'camping' ? 'active' : '' %>">
+    <i class="fa-solid fa-campground"></i><span>Camping</span>
+  </a>
+  <a href="/listings?search=temple"
+     class="filter-icon-btn <%= search === 'temple' ? 'active' : '' %>">
+    <i class="fa-solid fa-place-of-worship"></i><span>Temples</span>
+  </a>
+  <a href="/listings?search=boat"
+     class="filter-icon-btn <%= search === 'boat' ? 'active' : '' %>">
+    <i class="fa-solid fa-ferry"></i><span>Boats</span>
+  </a>
+
+  <!-- Tax toggle -->
+  <div class="tax-pill">
+    <div class="form-check form-switch mb-0">
+      <input class="form-check-input" type="checkbox" role="switch" id="taxToggle">
+      <label class="form-check-label" for="taxToggle">With taxes</label>
+    </div>
+  </div>
+  </div>
 </div>
-</body>
+
+<!-- ── Search result info ─────────────────────────────────────────── -->
+<% if(search || (category && category !== 'all')) { %>
+<div class="px-4 mt-3">
+  <p class="text-muted mb-0" style="font-size:0.88rem;">
+    <% if(search) { %>Showing "<strong><%= search %></strong>"<% } %>
+    <% if(category && category !== 'all') { %> in <strong class="text-capitalize"><%= category %></strong><% } %>
+    — <strong><%= listings.length %></strong> place<%= listings.length !== 1 ? 's' : '' %>
+    &nbsp;<a href="/listings" style="color:#FF6B35;">Clear</a>
+  </p>
+</div>
+<% } %>
+
+<!-- ── Listings Grid ──────────────────────────────────────────────── -->
+<div class="px-4 mt-3 mb-5">
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+    <% for(let listing of listings) { %>
+    <div class="col">
+      <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark">
+        <div class="raahi-card card h-100">
+          <div class="position-relative">
+            <img src="<%= listing.image.url %>"
+                 alt="<%= listing.title %>"
+                 style="height:200px; width:100%; object-fit:cover;">
+            <span class="raahi-badge badge-<%= listing.category || 'stay' %> position-absolute top-0 start-0 m-2">
+              <%= listing.category || 'stay' %>
+            </span>
+            <% if(listing.isVerified) { %>
+            <span class="position-absolute top-0 end-0 m-2 verified-badge">
+              <i class="fa-solid fa-circle-check"></i>
+            </span>
+            <% } %>
+          </div>
+          <div class="card-body px-3 py-2">
+            <h6 class="mb-1" style="font-family:'Poppins',sans-serif; font-weight:600; font-size:0.95rem;">
+              <%= listing.title %>
+            </h6>
+            <p class="text-muted mb-1" style="font-size:0.82rem;">
+              <i class="fa-solid fa-location-dot" style="color:#FF6B35; font-size:0.75rem;"></i>
+              <%= listing.location %>, <%= listing.country %>
+            </p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <%
+                const idxLabels = { stay:'/ night', food:'avg/person', tourist:'entry fee',
+                                    shopping:'starting', emergency:'consult', travel:'fare' };
+                const idxLabel = idxLabels[listing.category] || '/ night';
+              %>
+              <span class="listing-price" style="font-weight:600; font-size:0.92rem;"
+                    data-base="<%= listing.price %>"
+                    data-label="<%= idxLabel %>">
+                &#8377;<%= listing.price.toLocaleString("en-IN") %>
+                <span class="text-muted fw-normal" style="font-size:0.78rem;"> <%= idxLabel %></span>
+              </span>
+              <% if(listing.averageRating > 0) { %>
+              <span style="font-size:0.82rem; color:#64748b;">
+                <i class="fa-solid fa-star" style="color:#f59e0b;"></i>
+                <%= listing.averageRating %>
+              </span>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+    <% } %>
+  </div>
+
+  <!-- Empty state -->
+  <% if(listings.length === 0) { %>
+  <div class="text-center py-5">
+    <i class="fa-solid fa-compass fa-3x mb-3" style="color:#2EC4B6;"></i>
+    <h5 style="font-family:'Poppins',sans-serif;">No places found</h5>
+    <p class="text-muted">Try a different search or category</p>
+    <a href="/listings" class="btn raahi-btn-primary px-4">View All Places</a>
+  </div>
+  <% } %>
+
+  <!-- Pagination -->
+  <% if(totalPages > 1) { %>
+  <nav class="d-flex justify-content-center mt-4 mb-3">
+    <ul class="pagination">
+      <% if(currentPage > 1) { %>
+      <li class="page-item">
+        <a class="page-link" href="/listings?category=<%= category %>&search=<%= search %>&page=<%= currentPage - 1 %>">
+          <i class="fa-solid fa-chevron-left"></i>
+        </a>
+      </li>
+      <% } %>
+      <% for(let i = 1; i <= totalPages; i++) { %>
+      <li class="page-item <%= i === currentPage ? 'active' : '' %>">
+        <a class="page-link" href="/listings?category=<%= category %>&search=<%= search %>&page=<%= i %>"><%= i %></a>
+      </li>
+      <% } %>
+      <% if(currentPage < totalPages) { %>
+      <li class="page-item">
+        <a class="page-link" href="/listings?category=<%= category %>&search=<%= search %>&page=<%= currentPage + 1 %>">
+          <i class="fa-solid fa-chevron-right"></i>
+        </a>
+      </li>
+      <% } %>
+    </ul>
+  </nav>
+  <% } %>
+</div>
 
 <script>
-  let taxSwitch = document.getElementById("switchCheckDefault");
-  taxSwitch.addEventListener("click", () => {
-    let taxInfo = document.getElementsByClassName("tax-info");
-    for(info of taxInfo) {
-      if(info.style.display !== "inline") {
-      info.style.display = "inline";
-      } else {
-        info.style.display = "none";
-      }
-    }
-  })
+  document.getElementById("taxToggle").addEventListener("change", function() {
+    const withTax = this.checked;
+    document.querySelectorAll(".listing-price").forEach(el => {
+      const base = parseInt(el.dataset.base);
+      const label = el.dataset.label || '/ night';
+      const final = withTax ? Math.round(base * 1.18) : base;
+      el.innerHTML = '&#8377;' + final.toLocaleString("en-IN") +
+        '<span class="text-muted fw-normal" style="font-size:0.78rem;"> ' + label +
+        (withTax ? ' <small style="color:#FF6B35;">(incl. GST)</small>' : '') +
+        '</span>';
+    });
+  });
 </script>
