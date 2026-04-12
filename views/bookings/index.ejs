@@ -1,0 +1,80 @@
+<% layout('layouts/boilerplate') -%>
+
+<div class="container py-4">
+  <h4 style="font-family:'Poppins',sans-serif; font-weight:700;" class="mb-4">
+    <i class="fa-solid fa-calendar-check me-2" style="color:var(--raahi-primary);"></i>
+    My Bookings
+  </h4>
+
+  <% if(typeof req !== 'undefined' && req.query && req.query.success) { %>
+  <div class="alert alert-success rounded-3 mb-4">
+    <i class="fa-solid fa-circle-check me-2"></i>
+    Booking confirmed! Your payment was successful.
+  </div>
+  <% } %>
+
+  <% if(bookings.length === 0) { %>
+  <div class="raahi-empty-state text-center py-5">
+    <i class="fa-solid fa-calendar-xmark fa-3x mb-3" style="color:var(--raahi-secondary);"></i>
+    <h5 style="font-family:'Poppins',sans-serif;">No bookings yet</h5>
+    <p class="text-muted">Explore places and make your first booking!</p>
+    <a href="/listings" class="btn raahi-btn-primary px-4 mt-2">Explore Places</a>
+  </div>
+  <% } else { %>
+  <div class="row g-4">
+    <% for(let booking of bookings) { %>
+    <div class="col-md-6 col-lg-4">
+      <div class="raahi-card card h-100">
+        <% if(booking.listing) { %>
+        <img src="<%= booking.listing.image.url %>" alt="<%= booking.listing.title %>"
+             style="height:150px; width:100%; object-fit:cover;">
+        <% } %>
+        <div class="card-body px-3 py-3">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h6 class="mb-0" style="font-family:'Poppins',sans-serif; font-weight:700;">
+              <%= booking.listing ? booking.listing.title : 'Listing removed' %>
+            </h6>
+            <span class="badge rounded-pill
+              <%= booking.status === 'confirmed' ? 'bg-success' : booking.status === 'cancelled' ? 'bg-danger' : 'bg-warning text-dark' %>">
+              <%= booking.status %>
+            </span>
+          </div>
+
+          <p class="text-muted mb-1" style="font-size:0.82rem;">
+            <i class="fa-solid fa-calendar-days me-1" style="color:var(--raahi-primary);"></i>
+            <%= new Date(booking.checkIn).toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'}) %>
+            → <%= new Date(booking.checkOut).toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'}) %>
+          </p>
+          <p class="text-muted mb-2" style="font-size:0.82rem;">
+            <i class="fa-solid fa-moon me-1"></i> <%= booking.nights %> night<%= booking.nights > 1 ? 's' : '' %>
+          </p>
+
+          <div class="d-flex justify-content-between align-items-center">
+            <span style="font-weight:700; font-size:1rem;">
+              &#8377;<%= booking.totalAmount.toLocaleString('en-IN') %>
+            </span>
+            <span class="badge <%= booking.paymentStatus === 'paid' ? 'bg-success' : 'bg-secondary' %>">
+              <%= booking.paymentStatus %>
+            </span>
+          </div>
+
+          <% if(booking.status === 'confirmed' && booking.listing) { %>
+          <div class="d-flex gap-2 mt-3">
+            <a href="/listings/<%= booking.listing._id %>" class="btn btn-sm btn-outline-secondary flex-fill">
+              View Place
+            </a>
+            <form action="/bookings/<%= booking._id %>/cancel" method="post">
+              <button type="submit" class="btn btn-sm btn-outline-danger"
+                      onclick="return confirm('Cancel this booking?')">
+                Cancel
+              </button>
+            </form>
+          </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+    <% } %>
+  </div>
+  <% } %>
+</div>
