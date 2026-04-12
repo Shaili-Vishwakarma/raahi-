@@ -1,0 +1,187 @@
+<% layout('layouts/boilerplate') -%>
+
+<div class="container py-5">
+
+  <!-- Header -->
+  <div class="d-flex align-items-center gap-3 mb-5">
+    <div class="raahi-avatar">
+      <%= user.username.charAt(0).toUpperCase() %>
+    </div>
+    <div>
+      <h3 class="mb-0" style="font-family:'Poppins',sans-serif; font-weight:700;">
+        Hey, <%= user.username %> 👋
+      </h3>
+      <p class="text-muted mb-0"><%= user.email %></p>
+    </div>
+  </div>
+
+  <!-- Stats row -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+      <div class="raahi-stat-card">
+        <i class="fa-solid fa-house-chimney" style="color:var(--raahi-primary);"></i>
+        <h4><%= myListings.length %></h4>
+        <p>My Listings</p>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="raahi-stat-card">
+        <i class="fa-solid fa-heart" style="color:#ef4444;"></i>
+        <h4><%= savedListings.length %></h4>
+        <p>Saved Places</p>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="raahi-stat-card">
+        <i class="fa-solid fa-star" style="color:#f59e0b;"></i>
+        <h4><%= myReviews.length %></h4>
+        <p>My Reviews</p>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="raahi-stat-card">
+        <i class="fa-solid fa-compass" style="color:var(--raahi-secondary);"></i>
+        <h4>∞</h4>
+        <p>Adventures</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="raahi-dash-tabs">
+    <button class="raahi-dash-tab" data-tab="listings">
+      <i class="fa-solid fa-house-chimney me-1"></i> My Listings
+    </button>
+    <button class="raahi-dash-tab" data-tab="saved">
+      <i class="fa-solid fa-heart me-1"></i> Saved
+    </button>
+    <button class="raahi-dash-tab" data-tab="reviews">
+      <i class="fa-solid fa-star me-1"></i> Reviews
+    </button>
+  </div>
+
+  <!-- My Listings Section -->
+  <div class="raahi-dash-section" data-section="listings">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="raahi-section-title mb-0">My Listings</h5>
+      <a href="/listings/new" class="btn btn-sm raahi-btn-primary">
+        <i class="fa-solid fa-plus me-1"></i> Add New
+      </a>
+    </div>
+    <% if(myListings.length === 0) { %>
+    <div class="raahi-empty-state">
+      <i class="fa-solid fa-house-chimney-crack fa-2x mb-2" style="color:var(--raahi-secondary);"></i>
+      <p>You haven't listed any places yet.</p>
+      <a href="/listings/new" class="btn raahi-btn-primary btn-sm">List a Place</a>
+    </div>
+    <% } else { %>
+    <div class="row g-3">
+      <% for(let listing of myListings) { %>
+      <div class="col-md-6 col-lg-4">
+        <div class="raahi-card card h-100">
+          <div class="position-relative">
+            <img src="<%= listing.image.url %>" alt="<%= listing.title %>"
+                 style="height:160px; object-fit:cover; width:100%;">
+            <span class="raahi-badge badge-<%= listing.category || 'stay' %> position-absolute top-0 start-0 m-2">
+              <%= listing.category || 'stay' %>
+            </span>
+          </div>
+          <div class="card-body px-3 py-2">
+            <h6 class="fw-600 mb-1" style="font-family:'Poppins',sans-serif;"><%= listing.title %></h6>
+            <p class="text-muted mb-1" style="font-size:0.82rem;">
+              <i class="fa-solid fa-location-dot" style="color:var(--raahi-primary);"></i>
+              <%= listing.location %>, <%= listing.country %>
+            </p>
+            <p class="text-muted mb-2" style="font-size:0.78rem;">
+              <i class="fa-solid fa-eye"></i> <%= listing.views || 0 %> views
+            </p>
+            <div class="d-flex gap-2">
+              <a href="/listings/<%= listing._id %>" class="btn btn-sm btn-outline-secondary flex-fill">View</a>
+              <a href="/listings/<%= listing._id %>/edit" class="btn btn-sm raahi-btn-secondary flex-fill">Edit</a>
+              <form action="/listings/<%= listing._id %>?_method=DELETE" method="post">
+                <button type="submit" class="btn btn-sm btn-outline-danger">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <% } %>
+    </div>
+    <% } %>
+  </div>
+
+  <!-- Saved Places Section -->
+  <div class="raahi-dash-section" data-section="saved">
+    <h5 class="raahi-section-title">Saved Places</h5>
+    <% if(savedListings.length === 0) { %>
+    <div class="raahi-empty-state">
+      <i class="fa-solid fa-heart-crack fa-2x mb-2" style="color:#ef4444;"></i>
+      <p>No saved places yet. Tap ❤️ on any listing to save it.</p>
+      <a href="/listings" class="btn raahi-btn-primary btn-sm">Explore Places</a>
+    </div>
+    <% } else { %>
+    <div class="row g-3">
+      <% for(let listing of savedListings) { %>
+      <div class="col-md-6 col-lg-4">
+        <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark">
+          <div class="raahi-card card h-100">
+            <div class="position-relative">
+              <img src="<%= listing.image.url %>" alt="<%= listing.title %>"
+                   style="height:160px; object-fit:cover; width:100%;">
+              <span class="raahi-badge badge-<%= listing.category || 'stay' %> position-absolute top-0 start-0 m-2">
+                <%= listing.category || 'stay' %>
+              </span>
+            </div>
+            <div class="card-body px-3 py-2">
+              <h6 class="fw-600 mb-1" style="font-family:'Poppins',sans-serif;"><%= listing.title %></h6>
+              <p class="text-muted mb-0" style="font-size:0.82rem;">
+                <i class="fa-solid fa-location-dot" style="color:var(--raahi-primary);"></i>
+                <%= listing.location %>, <%= listing.country %>
+              </p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <% } %>
+    </div>
+    <% } %>
+  </div>
+
+  <!-- My Reviews Section -->
+  <div class="raahi-dash-section" data-section="reviews">
+    <h5 class="raahi-section-title">My Reviews</h5>
+    <% if(myReviews.length === 0) { %>
+    <div class="raahi-empty-state">
+      <i class="fa-solid fa-comment-slash fa-2x mb-2" style="color:var(--raahi-secondary);"></i>
+      <p>You haven't written any reviews yet.</p>
+    </div>
+    <% } else { %>
+    <div class="row g-3">
+      <% for(let review of myReviews) { %>
+      <div class="col-md-6">
+        <div class="card h-100" style="border-radius:12px; border:1px solid #e9ecef;">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <% if(review.listing) { %>
+              <a href="/listings/<%= review.listing._id %>" class="text-decoration-none fw-600"
+                 style="font-family:'Poppins',sans-serif; color:var(--raahi-text);">
+                <%= review.listing.title %>
+              </a>
+              <% } else { %>
+              <span class="text-muted">Listing removed</span>
+              <% } %>
+              <p class="starability-result mb-0" data-rating="<%= review.rating %>"></p>
+            </div>
+            <p class="text-muted mb-0" style="font-size:0.88rem;"><%= review.comment %></p>
+          </div>
+        </div>
+      </div>
+      <% } %>
+    </div>
+    <% } %>
+  </div>
+
+</div>
+<script src="/js/dashboard.js"></script>
