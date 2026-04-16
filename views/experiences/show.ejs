@@ -1,0 +1,187 @@
+<% layout('layouts/boilerplate') -%>
+
+<div class="container py-4">
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2">
+
+      <a href="/experiences" class="text-decoration-none text-muted mb-3 d-inline-block">
+        <i class="fa-solid fa-arrow-left me-1"></i> All Experiences
+      </a>
+
+      <span class="raahi-badge badge-experience mb-2 d-inline-block">Tour Experience</span>
+      <h2 style="font-family:'Poppins',sans-serif; font-weight:700;"><%= experience.title %></h2>
+      <p class="text-muted mb-3">
+        <i class="fa-solid fa-location-dot" style="color:var(--raahi-primary);"></i>
+        <%= experience.location %>, <%= experience.country %>
+        &nbsp;&nbsp;
+        <span class="raahi-views-count"><i class="fa-solid fa-eye"></i> <%= experience.views || 0 %> views</span>
+      </p>
+
+      <img src="<%= experience.image.url %>" alt="<%= experience.title %>"
+           class="img-fluid w-100 mb-4" style="border-radius:16px; max-height:420px; object-fit:cover;">
+
+      <!-- Info chips -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="raahi-info-chip">
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+            <span>&#8377;<%= experience.price.toLocaleString("en-IN") %> / person</span>
+          </div>
+        </div>
+        <% if(experience.duration) { %>
+        <div class="col-6 col-md-3">
+          <div class="raahi-info-chip">
+            <i class="fa-solid fa-clock"></i>
+            <span><%= experience.duration %></span>
+          </div>
+        </div>
+        <% } %>
+        <% if(experience.maxGuests) { %>
+        <div class="col-6 col-md-3">
+          <div class="raahi-info-chip">
+            <i class="fa-solid fa-users"></i>
+            <span>Max <%= experience.maxGuests %> people</span>
+          </div>
+        </div>
+        <% } %>
+        <% if(experience.meetingPoint) { %>
+        <div class="col-6 col-md-3">
+          <div class="raahi-info-chip">
+            <i class="fa-solid fa-map-pin"></i>
+            <span><%= experience.meetingPoint %></span>
+          </div>
+        </div>
+        <% } %>
+      </div>
+
+      <!-- Description -->
+      <p class="mb-4" style="line-height:1.8;"><%= experience.description %></p>
+
+      <!-- What's included -->
+      <% if(experience.includes && experience.includes.length > 0) { %>
+      <div class="mb-4">
+        <h5 class="raahi-section-title">
+          <i class="fa-solid fa-circle-check" style="color:var(--raahi-secondary);"></i>
+          What's included
+        </h5>
+        <div class="d-flex flex-wrap gap-2">
+          <% experience.includes.forEach(item => { %>
+          <span class="badge rounded-pill"
+                style="background:#dcfce7; color:#15803d; font-size:0.85rem; padding:6px 14px;">
+            <i class="fa-solid fa-check me-1"></i><%= item %>
+          </span>
+          <% }) %>
+        </div>
+      </div>
+      <hr>
+      <% } %>
+
+      <!-- Languages -->
+      <% if(experience.language && experience.language.length > 0) { %>
+      <div class="mb-4">
+        <h5 class="raahi-section-title">
+          <i class="fa-solid fa-language" style="color:var(--raahi-primary);"></i>
+          Languages
+        </h5>
+        <div class="d-flex gap-2 flex-wrap">
+          <% experience.language.forEach(lang => { %>
+          <span class="badge rounded-pill"
+                style="background:#dbeafe; color:#1d4ed8; font-size:0.85rem; padding:6px 14px;">
+            <%= lang %>
+          </span>
+          <% }) %>
+        </div>
+      </div>
+      <hr>
+      <% } %>
+
+      <!-- Tour Guide Profile -->
+      <div class="mb-4">
+        <h5 class="raahi-section-title">
+          <i class="fa-solid fa-id-badge" style="color:var(--raahi-primary);"></i>
+          Your Tour Guide
+        </h5>
+        <div class="raahi-guide-card">
+          <div class="raahi-guide-avatar">
+            <%= experience.guide.username.charAt(0).toUpperCase() %>
+          </div>
+          <div class="flex-grow-1">
+            <h6 class="mb-1" style="font-family:'Poppins',sans-serif; font-weight:700; font-size:1rem;">
+              <%= experience.guide.username.charAt(0).toUpperCase() + experience.guide.username.slice(1) %>
+            </h6>
+            <p class="text-muted mb-2" style="font-size:0.85rem;">
+              <i class="fa-solid fa-person-hiking me-1" style="color:var(--raahi-primary);"></i>
+              Certified Local Tour Guide
+            </p>
+            <p class="text-muted mb-0" style="font-size:0.82rem;">
+              <i class="fa-solid fa-map-location-dot me-1"></i>
+              Based in <%= experience.location %>
+            </p>
+          </div>
+
+          <!-- Connect buttons -->
+          <% if(currUser && !currUser._id.equals(experience.guide._id)) { %>
+          <div class="d-flex flex-column gap-2">
+            <% if(experience.guidePhone) { %>
+            <a href="tel:<%= experience.guidePhone %>" class="btn btn-sm raahi-btn-primary">
+              <i class="fa-solid fa-phone me-1"></i> Call Guide
+            </a>
+            <% } %>
+            <a href="/chat/start-guide/<%= experience._id %>" class="btn btn-sm btn-outline-secondary">
+              <i class="fa-solid fa-comment me-1"></i> Message Guide
+            </a>
+          </div>
+          <% } else if(!currUser) { %>
+          <a href="/login" class="btn btn-sm raahi-btn-primary">
+            <i class="fa-solid fa-phone me-1"></i> Connect
+          </a>
+          <% } %>
+        </div>
+      </div>
+      <hr>
+
+      <!-- Book / Owner actions -->
+      <div class="d-flex gap-2 mb-5 flex-wrap">
+        <% if(currUser && currUser._id.equals(experience.guide._id)) { %>
+        <a href="/experiences/<%= experience._id %>/edit" class="btn raahi-btn-secondary">
+          <i class="fa-solid fa-pen me-1"></i> Edit
+        </a>
+        <form action="/experiences/<%= experience._id %>?_method=DELETE" method="post">
+          <button type="submit" class="btn btn-outline-danger">Delete</button>
+        </form>
+        <% } else if(currUser) { %>
+        <a href="/experiences/<%= experience._id %>/book" class="btn raahi-btn-primary px-4">
+          <i class="fa-solid fa-calendar-check me-1"></i> Book This Tour
+        </a>
+        <% } else { %>
+        <a href="/login" class="btn raahi-btn-primary px-4">
+          <i class="fa-solid fa-calendar-check me-1"></i> Login to Book
+        </a>
+        <% } %>
+      </div>
+
+      <!-- Meeting point map -->
+      <div class="mb-5">
+        <h5 class="raahi-section-title">
+          <i class="fa-solid fa-map-location-dot" style="color:var(--raahi-primary);"></i>
+          Meeting Point
+        </h5>
+        <div id="map"
+             data-lat="<%= lat %>"
+             data-lng="<%= lng %>"
+             data-title="<%= experience.title %>"
+             data-location="<%= experience.location %>"
+             data-country="<%= experience.country %>"
+             data-price="<%= experience.price %>"
+             style="height:300px; border-radius:16px; border:2px solid #e9ecef;"></div>
+        <p class="text-muted mt-2" style="font-size:0.85rem;">
+          <i class="fa-solid fa-location-dot me-1"></i>
+          <%= experience.meetingPoint || experience.location %>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="/js/map.js"></script>

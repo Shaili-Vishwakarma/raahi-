@@ -1,0 +1,49 @@
+<% layout('layouts/boilerplate') -%>
+
+<div class="container py-4">
+  <h4 style="font-family:'Poppins',sans-serif; font-weight:700;" class="mb-4">
+    <i class="fa-solid fa-comments me-2" style="color:var(--raahi-primary);"></i>
+    Messages
+  </h4>
+
+  <% if(conversations.length === 0) { %>
+  <div class="raahi-empty-state text-center py-5">
+    <i class="fa-solid fa-comment-slash fa-3x mb-3" style="color:var(--raahi-secondary);"></i>
+    <h5 style="font-family:'Poppins',sans-serif;">No conversations yet</h5>
+    <p class="text-muted">Message a host from any Stay listing</p>
+    <a href="/listings?category=stay" class="btn raahi-btn-primary mt-2">Browse Stays</a>
+  </div>
+  <% } else { %>
+  <div class="raahi-chat-list">
+    <% for(let conv of conversations) { %>
+    <a href="/chat/<%= conv._id %>" class="raahi-chat-item text-decoration-none">
+      <% const other = conv.participants.find(p => p._id.toString() !== currUser._id.toString()); %>
+      <div class="raahi-review-avatar" style="width:48px; height:48px; font-size:1.1rem; flex-shrink:0;">
+        <%= other ? other.username.charAt(0).toUpperCase() : '?' %>
+      </div>
+      <div class="flex-grow-1 min-width-0">
+        <div class="d-flex justify-content-between">
+          <span style="font-weight:600; font-family:'Poppins',sans-serif;">
+            @<%= other ? other.username : 'Unknown' %>
+          </span>
+          <small class="text-muted">
+            <%= new Date(conv.lastMessage).toLocaleDateString('en-IN', {day:'numeric', month:'short'}) %>
+          </small>
+        </div>
+        <% if(conv.listing) { %>
+        <p class="text-muted mb-0" style="font-size:0.82rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+          <i class="fa-solid fa-bed me-1" style="color:#FF6B35;"></i><%= conv.listing.title %>
+        </p>
+        <% } %>
+        <% const lastMsg = conv.messages[conv.messages.length - 1]; %>
+        <% if(lastMsg) { %>
+        <p class="text-muted mb-0" style="font-size:0.8rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+          <%= lastMsg.text %>
+        </p>
+        <% } %>
+      </div>
+    </a>
+    <% } %>
+  </div>
+  <% } %>
+</div>

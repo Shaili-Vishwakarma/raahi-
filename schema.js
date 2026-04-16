@@ -12,7 +12,7 @@ module.exports.listingSchema = Joi.object({
         }),
         // Phase 1 new fields
         category: Joi.string()
-            .valid('stay', 'food', 'tourist', 'shopping', 'emergency', 'travel')
+            .valid('stay', 'food', 'experience')
             .default('stay'),
         placeType: Joi.string().allow("", null),
         openingHours: Joi.string().allow("", null),

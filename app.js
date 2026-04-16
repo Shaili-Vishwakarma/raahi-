@@ -4,28 +4,45 @@ if(process.env.NODE_ENV != "production") {
 
 const express = require('express');
 const app = express();
+const http = require('http');
+const { Server } = require('socket.io');
+const server = http.createServer(app);
+const io = new Server(server);
 const mongoose = require('mongoose');
 const methodOverride = require('method-override');
 const path = require('path');
 const ejsMate = require('ejs-mate');
 const ExpressError = require("./utils/ExpressError.js");
+const wrapAsync = require("./utils/wrapAsync.js");
 const session = require("express-session");
 const flash = require("connect-flash");
 const passport = require('passport');
 const LocalStrategy = require('passport-local');
 const User = require('./models/user.js');
 const rateLimit = require('express-rate-limit');
+const helmet = require('helmet');
 
-const listingsRoute  = require("./routes/listing.js")
-const reviewsRoute   = require("./routes/review.js")
-const userRoute      = require("./routes/user.js")
-const dashboardRoute = require("./routes/dashboard.js")
-const mapRoute       = require("./routes/map.js")
-const bookingRoute   = require("./routes/booking.js")
+const listingsRoute   = require("./routes/listing.js")
+const reviewsRoute    = require("./routes/review.js")
+const userRoute       = require("./routes/user.js")
+const dashboardRoute  = require("./routes/dashboard.js")
+const mapRoute        = require("./routes/map.js")
+const bookingRoute    = require("./routes/booking.js")
+const homeController  = require("./controllers/home.js")
+const chatRoute       = require("./routes/chat.js")
+const experienceRoute = require("./routes/experience.js")
+const postRoute       = require("./routes/post.js")
+const nearbyRoute     = require("./routes/nearby.js")
 
 const dbUrl = process.env.ATLASDB_URL || 'mongodb://127.0.0.1:27017/raahi';
 
 app.engine('ejs', ejsMate);
+
+// Security headers (production)
+app.use(helmet({
+  contentSecurityPolicy: false, // disabled to allow CDN scripts (Bootstrap, Leaflet, Razorpay)
+  crossOriginEmbedderPolicy: false
+}));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -85,6 +102,9 @@ app.use((req, res, next ) => {
 });
 
 
+// Home route
+app.get('/', wrapAsync(homeController.renderHome));
+
 // other routes
 app.use("/listings",  listingsRoute);
 app.use("/listings/:id/reviews", reviewsRoute);
@@ -104,6 +124,10 @@ app.use("/",          userRoute);
 app.use("/dashboard", dashboardRoute);
 app.use("/map",       mapRoute);
 app.use("/",          bookingRoute);
+app.use("/experiences", experienceRoute);
+app.use("/posts",       postRoute);
+app.use("/chat",        chatRoute);
+app.use("/nearby",      nearbyRoute);
 
 
 // page not found error
@@ -132,6 +156,28 @@ app.use((err, req, res, next) => {
   res.status(status).render("listings/error", { message });
 });
 
-app.listen(3000, () => {
-  console.log('Server is running on http://localhost:3000/listings');
+// Socket.io — real-time chat
+const Conversation = require('./models/conversation.js');
+
+io.on('connection', (socket) => {
+  socket.on('joinRoom', (convId) => {
+    socket.join(convId);
+  });
+
+  socket.on('sendMessage', async ({ convId, text, userId, username }) => {
+    try {
+      const conv = await Conversation.findById(convId);
+      if (!conv) return;
+      conv.messages.push({ sender: userId, text });
+      conv.lastMessage = new Date();
+      await conv.save();
+      io.to(convId).emit('newMessage', { text, userId, username });
+    } catch (e) {
+      console.error('Socket error:', e.message);
+    }
+  });
+});
+
+server.listen(process.env.PORT || 3000, () => {
+  console.log('Server is running on port', process.env.PORT || 3000);
 });

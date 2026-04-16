@@ -130,7 +130,7 @@ module.exports.data = [
     description: "One of the Seven Wonders of the World. A UNESCO World Heritage Site and symbol of eternal love. Best visited at sunrise.",
     image: { url: "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800", filename: "taj_mahal" },
     price: 1100, location: "Agra", country: "India",
-    category: "tourist", placeType: "monument", priceRange: "mid-range",
+    category: "experience", placeType: "monument", priceRange: "mid-range",
     openingHours: "Sunrise to Sunset (Closed Fri)", amenities: ["Parking"],
     phone: "+91 562 222 7261", isVerified: true, averageRating: 4.9,
     geometry: { type: "Point", coordinates: [78.0421, 27.1751] }
@@ -140,7 +140,7 @@ module.exports.data = [
     description: "Ancient ruins of the Vijayanagara Empire spread across a surreal boulder landscape. A UNESCO World Heritage Site.",
     image: { url: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800", filename: "hampi" },
     price: 40, location: "Hampi, Karnataka", country: "India",
-    category: "tourist", placeType: "ruins", priceRange: "free",
+    category: "experience", placeType: "ruins", priceRange: "free",
     openingHours: "6am - 6pm", amenities: ["Parking"],
     phone: "", isVerified: true, averageRating: 4.8,
     geometry: { type: "Point", coordinates: [76.4600, 15.3350] }
@@ -150,7 +150,7 @@ module.exports.data = [
     description: "A UNESCO World Heritage Site with a stunning alpine meadow of endemic flowers. Best visited July-September.",
     image: { url: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800", filename: "valley_flowers" },
     price: 150, location: "Chamoli, Uttarakhand", country: "India",
-    category: "tourist", placeType: "national park", priceRange: "budget",
+    category: "experience", placeType: "national park", priceRange: "budget",
     openingHours: "Jun - Oct, 7am - 5pm", amenities: [],
     phone: "", isVerified: true, averageRating: 4.9,
     geometry: { type: "Point", coordinates: [79.6050, 30.7280] }
@@ -160,7 +160,7 @@ module.exports.data = [
     description: "A masterpiece of Dravidian architecture with 14 towering gopurams. One of India's most visited temples.",
     image: { url: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800", filename: "meenakshi_temple" },
     price: 0, location: "Madurai, Tamil Nadu", country: "India",
-    category: "tourist", placeType: "temple", priceRange: "free",
+    category: "experience", placeType: "temple", priceRange: "free",
     openingHours: "5am - 12:30pm, 4pm - 10pm", amenities: [],
     phone: "+91 452 234 4360", isVerified: true, averageRating: 4.8,
     geometry: { type: "Point", coordinates: [78.1198, 9.9195] }
@@ -170,7 +170,7 @@ module.exports.data = [
     description: "The iconic blue lake at 4,350m altitude. Famous from the movie 3 Idiots. Stunning views of the Himalayas.",
     image: { url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800", filename: "pangong_lake" },
     price: 0, location: "Leh, Ladakh", country: "India",
-    category: "tourist", placeType: "lake", priceRange: "free",
+    category: "experience", placeType: "lake", priceRange: "free",
     openingHours: "Open all day", amenities: [],
     phone: "", isVerified: true, averageRating: 4.9,
     geometry: { type: "Point", coordinates: [78.6842, 33.7599] }
@@ -180,7 +180,7 @@ module.exports.data = [
     description: "The Palace of Winds — a stunning five-storey pink sandstone facade with 953 small windows. Iconic Jaipur landmark.",
     image: { url: "https://images.unsplash.com/photo-1477587458883-47145ed94245?w=800", filename: "hawa_mahal" },
     price: 50, location: "Jaipur", country: "India",
-    category: "tourist", placeType: "palace", priceRange: "budget",
+    category: "experience", placeType: "palace", priceRange: "budget",
     openingHours: "9am - 5pm", amenities: ["Parking"],
     phone: "+91 141 261 8862", isVerified: true, averageRating: 4.6,
     geometry: { type: "Point", coordinates: [75.8267, 26.9239] }
@@ -192,7 +192,7 @@ module.exports.data = [
     description: "Delhi's oldest and busiest market. Find everything from spices and textiles to electronics and street food.",
     image: { url: "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=800", filename: "chandni_chowk" },
     price: 0, location: "Old Delhi", country: "India",
-    category: "shopping", placeType: "bazaar", priceRange: "budget",
+    category: "food", placeType: "bazaar", priceRange: "budget",
     openingHours: "10am - 8pm (Closed Sun)", amenities: [],
     phone: "", isVerified: true, averageRating: 4.3,
     geometry: { type: "Point", coordinates: [77.2300, 28.6562] }
@@ -202,7 +202,7 @@ module.exports.data = [
     description: "Mumbai's famous street market for clothes, jewellery, antiques, and souvenirs. Great bargaining experience.",
     image: { url: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=800", filename: "colaba_causeway" },
     price: 0, location: "Colaba, Mumbai", country: "India",
-    category: "shopping", placeType: "street market", priceRange: "budget",
+    category: "food", placeType: "street market", priceRange: "budget",
     openingHours: "11am - 10pm", amenities: [],
     phone: "", isVerified: false, averageRating: 4.2,
     geometry: { type: "Point", coordinates: [72.8330, 18.9150] }
@@ -212,7 +212,7 @@ module.exports.data = [
     description: "Jaipur's famous jewellery market. Shop for precious gems, Kundan jewellery, and traditional Rajasthani handicrafts.",
     image: { url: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800", filename: "johari_bazaar" },
     price: 0, location: "Jaipur", country: "India",
-    category: "shopping", placeType: "jewellery market", priceRange: "mid-range",
+    category: "food", placeType: "jewellery market", priceRange: "mid-range",
     openingHours: "10am - 8pm", amenities: [],
     phone: "", isVerified: true, averageRating: 4.4,
     geometry: { type: "Point", coordinates: [75.8235, 26.9200] }
@@ -222,7 +222,7 @@ module.exports.data = [
     description: "Colourful market selling Tibetan handicrafts, woollen shawls, thangkas, and Buddhist artefacts.",
     image: { url: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800", filename: "tibetan_market" },
     price: 0, location: "Manali", country: "India",
-    category: "shopping", placeType: "handicraft market", priceRange: "budget",
+    category: "food", placeType: "handicraft market", priceRange: "budget",
     openingHours: "9am - 9pm", amenities: [],
     phone: "", isVerified: false, averageRating: 4.3,
     geometry: { type: "Point", coordinates: [77.1900, 32.2410] }
@@ -232,7 +232,7 @@ module.exports.data = [
     description: "Goa's legendary Wednesday flea market. Clothes, jewellery, spices, and live music in a vibrant atmosphere.",
     image: { url: "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=800", filename: "anjuna_flea" },
     price: 0, location: "Anjuna, Goa", country: "India",
-    category: "shopping", placeType: "flea market", priceRange: "budget",
+    category: "food", placeType: "flea market", priceRange: "budget",
     openingHours: "Wed 8am - 6pm", amenities: [],
     phone: "", isVerified: false, averageRating: 4.1,
     geometry: { type: "Point", coordinates: [73.7420, 15.5740] }
@@ -244,7 +244,7 @@ module.exports.data = [
     description: "All India Institute of Medical Sciences — India's premier public hospital with 24/7 emergency services.",
     image: { url: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800", filename: "aiims_delhi" },
     price: 0, location: "Ansari Nagar, Delhi", country: "India",
-    category: "emergency", placeType: "hospital", priceRange: "free",
+    category: "food", placeType: "hospital", priceRange: "free",
     openingHours: "24/7", amenities: ["Parking"],
     phone: "011-26588500", isVerified: true, averageRating: 4.0,
     geometry: { type: "Point", coordinates: [77.2100, 28.5672] }
@@ -254,7 +254,7 @@ module.exports.data = [
     description: "One of Mumbai's top private hospitals. 24/7 emergency, trauma care, and specialist services.",
     image: { url: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=800", filename: "lilavati_mumbai" },
     price: 0, location: "Bandra, Mumbai", country: "India",
-    category: "emergency", placeType: "hospital", priceRange: "mid-range",
+    category: "food", placeType: "hospital", priceRange: "mid-range",
     openingHours: "24/7", amenities: ["Parking", "AC"],
     phone: "022-26751000", isVerified: true, averageRating: 4.2,
     geometry: { type: "Point", coordinates: [72.8258, 19.0544] }
@@ -264,7 +264,7 @@ module.exports.data = [
     description: "Central Delhi police station. For emergencies, FIR registration, and tourist assistance.",
     image: { url: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800", filename: "police_cp" },
     price: 0, location: "Connaught Place, Delhi", country: "India",
-    category: "emergency", placeType: "police station", priceRange: "free",
+    category: "food", placeType: "police station", priceRange: "free",
     openingHours: "24/7", amenities: [],
     phone: "100", isVerified: true, averageRating: 3.8,
     geometry: { type: "Point", coordinates: [77.2195, 28.6315] }
@@ -274,7 +274,7 @@ module.exports.data = [
     description: "24-hour pharmacy in central Jaipur. Medicines, first aid, and health products always available.",
     image: { url: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=800", filename: "apollo_pharmacy" },
     price: 0, location: "MI Road, Jaipur", country: "India",
-    category: "emergency", placeType: "pharmacy", priceRange: "budget",
+    category: "food", placeType: "pharmacy", priceRange: "budget",
     openingHours: "24/7", amenities: [],
     phone: "+91 141 510 0000", isVerified: true, averageRating: 4.1,
     geometry: { type: "Point", coordinates: [75.7950, 26.9100] }
@@ -284,7 +284,7 @@ module.exports.data = [
     description: "Main government hospital in Goa with 24/7 emergency services, trauma care, and specialist departments.",
     image: { url: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800", filename: "goa_hospital" },
     price: 0, location: "Panaji, Goa", country: "India",
-    category: "emergency", placeType: "hospital", priceRange: "free",
+    category: "food", placeType: "hospital", priceRange: "free",
     openingHours: "24/7", amenities: ["Parking"],
     phone: "0832-2458727", isVerified: true, averageRating: 3.9,
     geometry: { type: "Point", coordinates: [73.8278, 15.4909] }
@@ -296,7 +296,7 @@ module.exports.data = [
     description: "One of India's busiest railway stations. Connects to all major cities. Prepaid taxi, metro, and bus services available.",
     image: { url: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=800", filename: "ndls" },
     price: 0, location: "Paharganj, Delhi", country: "India",
-    category: "travel", placeType: "railway station", priceRange: "free",
+    category: "food", placeType: "railway station", priceRange: "free",
     openingHours: "24/7", amenities: ["Parking", "WiFi"],
     phone: "139", isVerified: true, averageRating: 3.7,
     geometry: { type: "Point", coordinates: [77.2195, 28.6431] }
@@ -306,7 +306,7 @@ module.exports.data = [
     description: "UNESCO World Heritage railway station in Mumbai. A stunning Victorian Gothic structure and major transit hub.",
     image: { url: "https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?w=800", filename: "cst_mumbai" },
     price: 0, location: "Fort, Mumbai", country: "India",
-    category: "travel", placeType: "railway station", priceRange: "free",
+    category: "food", placeType: "railway station", priceRange: "free",
     openingHours: "24/7", amenities: ["Parking"],
     phone: "139", isVerified: true, averageRating: 4.2,
     geometry: { type: "Point", coordinates: [72.8353, 18.9402] }
@@ -316,7 +316,7 @@ module.exports.data = [
     description: "India's busiest airport. Terminal 3 handles international flights. Metro connectivity to city centre.",
     image: { url: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800", filename: "igi_airport" },
     price: 0, location: "Aerocity, Delhi", country: "India",
-    category: "travel", placeType: "airport", priceRange: "free",
+    category: "food", placeType: "airport", priceRange: "free",
     openingHours: "24/7", amenities: ["WiFi", "Parking", "AC"],
     phone: "0124-3376000", isVerified: true, averageRating: 4.1,
     geometry: { type: "Point", coordinates: [77.1025, 28.5562] }
@@ -326,7 +326,7 @@ module.exports.data = [
     description: "Delhi's largest inter-state bus terminal. Buses to Manali, Jaipur, Agra, Chandigarh, and all North India.",
     image: { url: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800", filename: "isbt_delhi" },
     price: 0, location: "Kashmere Gate, Delhi", country: "India",
-    category: "travel", placeType: "bus stand", priceRange: "free",
+    category: "food", placeType: "bus stand", priceRange: "free",
     openingHours: "24/7", amenities: ["Parking"],
     phone: "011-23860290", isVerified: true, averageRating: 3.5,
     geometry: { type: "Point", coordinates: [77.2280, 28.6670] }
@@ -336,7 +336,7 @@ module.exports.data = [
     description: "24-hour Hindustan Petroleum fuel station on NH44. ATM, restrooms, and a small convenience store on-site.",
     image: { url: "https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=800", filename: "hp_petrol" },
     price: 0, location: "Sonipat, Haryana", country: "India",
-    category: "travel", placeType: "petrol pump", priceRange: "budget",
+    category: "food", placeType: "petrol pump", priceRange: "budget",
     openingHours: "24/7", amenities: ["Parking"],
     phone: "+91 98765 33001", isVerified: false, averageRating: 3.9,
     geometry: { type: "Point", coordinates: [77.0151, 28.9931] }
@@ -346,7 +346,7 @@ module.exports.data = [
     description: "State Bank of India ATM in the heart of Delhi. Accepts all major cards including international Visa/Mastercard.",
     image: { url: "https://images.unsplash.com/photo-1601597111158-2fceff292cdc?w=800", filename: "sbi_atm" },
     price: 0, location: "Connaught Place, Delhi", country: "India",
-    category: "travel", placeType: "ATM", priceRange: "free",
+    category: "food", placeType: "ATM", priceRange: "free",
     openingHours: "24/7", amenities: [],
     phone: "1800-11-2211", isVerified: true, averageRating: 3.8,
     geometry: { type: "Point", coordinates: [77.2167, 28.6328] }
@@ -462,7 +462,7 @@ module.exports.data = [
     description: "One of India's most visited monuments. The illuminated palace on Sunday evenings is a breathtaking spectacle.",
     image: { url: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800", filename: "mysore_palace" },
     price: 70, location: "Mysore, Karnataka", country: "India",
-    category: "tourist", placeType: "palace", priceRange: "budget",
+    category: "experience", placeType: "palace", priceRange: "budget",
     openingHours: "10am - 5:30pm", amenities: ["Parking"],
     phone: "+91 821 242 1051", isVerified: true, averageRating: 4.7,
     geometry: { type: "Point", coordinates: [76.6552, 12.3052] }
@@ -472,7 +472,7 @@ module.exports.data = [
     description: "UNESCO World Heritage mangrove forest and tiger reserve. Boat safaris through the world's largest delta.",
     image: { url: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800", filename: "sundarbans" },
     price: 200, location: "West Bengal", country: "India",
-    category: "tourist", placeType: "national park", priceRange: "budget",
+    category: "experience", placeType: "national park", priceRange: "budget",
     openingHours: "Sep - Mar, 8am - 4pm", amenities: ["Parking"],
     phone: "+91 98765 66001", isVerified: true, averageRating: 4.6,
     geometry: { type: "Point", coordinates: [88.8832, 21.9497] }
@@ -482,7 +482,7 @@ module.exports.data = [
     description: "The iconic 16th-century mosque and monument at the heart of old Hyderabad. Surrounded by bustling bazaars.",
     image: { url: "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800", filename: "charminar" },
     price: 25, location: "Hyderabad", country: "India",
-    category: "tourist", placeType: "monument", priceRange: "budget",
+    category: "experience", placeType: "monument", priceRange: "budget",
     openingHours: "9:30am - 5:30pm", amenities: [],
     phone: "+91 40 2452 1443", isVerified: true, averageRating: 4.5,
     geometry: { type: "Point", coordinates: [78.4744, 17.3616] }
@@ -492,7 +492,7 @@ module.exports.data = [
     description: "Home to two-thirds of the world's one-horned rhinoceroses. UNESCO World Heritage Site in Assam.",
     image: { url: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800", filename: "kaziranga" },
     price: 250, location: "Golaghat, Assam", country: "India",
-    category: "tourist", placeType: "national park", priceRange: "budget",
+    category: "experience", placeType: "national park", priceRange: "budget",
     openingHours: "Nov - Apr, 7am - 5pm", amenities: ["Parking"],
     phone: "+91 98765 66002", isVerified: true, averageRating: 4.8,
     geometry: { type: "Point", coordinates: [93.3700, 26.5775] }
@@ -502,7 +502,7 @@ module.exports.data = [
     description: "Voted Asia's best beach. Crystal clear turquoise water, white sand, and stunning sunsets. No crowds.",
     image: { url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800", filename: "radhanagar_beach" },
     price: 0, location: "Havelock Island, Andaman", country: "India",
-    category: "tourist", placeType: "beach", priceRange: "free",
+    category: "experience", placeType: "beach", priceRange: "free",
     openingHours: "6am - 6pm", amenities: [],
     phone: "", isVerified: true, averageRating: 4.9,
     geometry: { type: "Point", coordinates: [92.9376, 11.9810] }
@@ -514,7 +514,7 @@ module.exports.data = [
     description: "Open-air craft bazaar showcasing handicrafts from all Indian states. Food stalls, cultural performances, and unique souvenirs.",
     image: { url: "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=800", filename: "dilli_haat" },
     price: 30, location: "INA, New Delhi", country: "India",
-    category: "shopping", placeType: "craft market", priceRange: "budget",
+    category: "food", placeType: "craft market", priceRange: "budget",
     openingHours: "10:30am - 10pm", amenities: ["Parking"],
     phone: "011-24673122", isVerified: true, averageRating: 4.4,
     geometry: { type: "Point", coordinates: [77.2090, 28.5726] }
@@ -524,7 +524,7 @@ module.exports.data = [
     description: "Famous for lac bangles, pearls, and bridal jewellery. Located near Charminar in the heart of old Hyderabad.",
     image: { url: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800", filename: "laad_bazaar" },
     price: 0, location: "Hyderabad", country: "India",
-    category: "shopping", placeType: "jewellery market", priceRange: "budget",
+    category: "food", placeType: "jewellery market", priceRange: "budget",
     openingHours: "10am - 9pm", amenities: [],
     phone: "", isVerified: false, averageRating: 4.3,
     geometry: { type: "Point", coordinates: [78.4730, 17.3610] }
@@ -534,7 +534,7 @@ module.exports.data = [
     description: "Mumbai's most popular street shopping destination. Clothes, shoes, accessories, and street food at great prices.",
     image: { url: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=800", filename: "linking_road" },
     price: 0, location: "Bandra, Mumbai", country: "India",
-    category: "shopping", placeType: "street market", priceRange: "budget",
+    category: "food", placeType: "street market", priceRange: "budget",
     openingHours: "11am - 10pm", amenities: [],
     phone: "", isVerified: false, averageRating: 4.0,
     geometry: { type: "Point", coordinates: [72.8347, 19.0607] }
@@ -546,7 +546,7 @@ module.exports.data = [
     description: "Multi-specialty hospital with 24/7 emergency care. Advanced trauma centre and ICU facilities.",
     image: { url: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=800", filename: "fortis_blr" },
     price: 0, location: "Bannerghatta Road, Bengaluru", country: "India",
-    category: "emergency", placeType: "hospital", priceRange: "mid-range",
+    category: "food", placeType: "hospital", priceRange: "mid-range",
     openingHours: "24/7", amenities: ["Parking", "AC"],
     phone: "+91 80 6621 4444", isVerified: true, averageRating: 4.3,
     geometry: { type: "Point", coordinates: [77.5990, 12.8950] }
@@ -556,7 +556,7 @@ module.exports.data = [
     description: "Dedicated tourist police assistance centre near Hawa Mahal. Help with lost documents, complaints, and emergencies.",
     image: { url: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800", filename: "tourist_police_jaipur" },
     price: 0, location: "Jaipur", country: "India",
-    category: "emergency", placeType: "police station", priceRange: "free",
+    category: "food", placeType: "police station", priceRange: "free",
     openingHours: "24/7", amenities: [],
     phone: "1800-180-6030", isVerified: true, averageRating: 4.0,
     geometry: { type: "Point", coordinates: [75.8270, 26.9240] }
@@ -568,7 +568,7 @@ module.exports.data = [
     description: "Bengaluru's international airport. Well-connected to city via Namma Metro. Multiple terminals for domestic and international flights.",
     image: { url: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800", filename: "blr_airport" },
     price: 0, location: "Devanahalli, Bengaluru", country: "India",
-    category: "travel", placeType: "airport", priceRange: "free",
+    category: "food", placeType: "airport", priceRange: "free",
     openingHours: "24/7", amenities: ["WiFi", "Parking", "AC"],
     phone: "+91 80 6678 2050", isVerified: true, averageRating: 4.3,
     geometry: { type: "Point", coordinates: [77.7081, 13.1986] }
@@ -579,7 +579,7 @@ module.exports.data = [
     description: "Glide across the serene Dal Lake on a traditional Shikara boat. Watch the floating gardens and houseboats at sunset.",
     image: { url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800", filename: "shikara_dal" },
     price: 800, location: "Srinagar", country: "India",
-    category: "tourist", placeType: "boat ride", priceRange: "budget",
+    category: "experience", placeType: "boat ride", priceRange: "budget",
     openingHours: "6am - 7pm", amenities: [],
     phone: "+91 98765 77001", isVerified: true, averageRating: 4.8,
     geometry: { type: "Point", coordinates: [74.8000, 34.0900] }
@@ -589,7 +589,7 @@ module.exports.data = [
     description: "Cruise through Kerala's famous backwaters on a traditional kettuvallam houseboat. Coconut groves, paddy fields, and village life.",
     image: { url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800", filename: "alleppey_boat" },
     price: 3500, location: "Alleppey, Kerala", country: "India",
-    category: "tourist", placeType: "boat cruise", priceRange: "mid-range",
+    category: "experience", placeType: "boat cruise", priceRange: "mid-range",
     openingHours: "8am - 6pm", amenities: ["Breakfast"],
     phone: "+91 98765 77002", isVerified: true, averageRating: 4.9,
     geometry: { type: "Point", coordinates: [76.3388, 9.4981] }
@@ -599,7 +599,7 @@ module.exports.data = [
     description: "Watch the spectacular Ganga Aarti ceremony from a boat on the holy Ganges. An unforgettable spiritual experience.",
     image: { url: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800", filename: "ganga_boat" },
     price: 500, location: "Varanasi", country: "India",
-    category: "tourist", placeType: "boat ride", priceRange: "budget",
+    category: "experience", placeType: "boat ride", priceRange: "budget",
     openingHours: "5am - 8pm", amenities: [],
     phone: "+91 98765 77003", isVerified: false, averageRating: 4.7,
     geometry: { type: "Point", coordinates: [83.0100, 25.3100] }
@@ -621,7 +621,7 @@ module.exports.data = [
     description: "The world's second longest urban beach. Morning walks, street food, and spectacular sunrises on the Bay of Bengal.",
     image: { url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800", filename: "marina_beach" },
     price: 0, location: "Chennai", country: "India",
-    category: "tourist", placeType: "beach", priceRange: "free",
+    category: "experience", placeType: "beach", priceRange: "free",
     openingHours: "Open all day", amenities: [],
     phone: "", isVerified: true, averageRating: 4.3,
     geometry: { type: "Point", coordinates: [80.2785, 13.0500] }
@@ -633,7 +633,7 @@ module.exports.data = [
     description: "High-altitude mountain pass at 3,978m. Snow-capped peaks, glaciers, and breathtaking Himalayan views year-round.",
     image: { url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800", filename: "rohtang_pass" },
     price: 200, location: "Manali", country: "India",
-    category: "tourist", placeType: "mountain pass", priceRange: "budget",
+    category: "experience", placeType: "mountain pass", priceRange: "budget",
     openingHours: "May - Nov, 8am - 5pm", amenities: ["Parking"],
     phone: "", isVerified: true, averageRating: 4.7,
     geometry: { type: "Point", coordinates: [77.2500, 32.3700] }
@@ -653,7 +653,7 @@ module.exports.data = [
     description: "Watch the golden sunrise over Kanchenjunga from Tiger Hill. On clear days, you can see Mount Everest.",
     image: { url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800", filename: "tiger_hill" },
     price: 100, location: "Darjeeling", country: "India",
-    category: "tourist", placeType: "mountain viewpoint", priceRange: "budget",
+    category: "experience", placeType: "mountain viewpoint", priceRange: "budget",
     openingHours: "4am - 8am (sunrise)", amenities: ["Parking"],
     phone: "", isVerified: true, averageRating: 4.8,
     geometry: { type: "Point", coordinates: [88.2636, 27.0400] }
@@ -697,7 +697,7 @@ module.exports.data = [
     description: "The holiest shrine in Sikhism. The stunning gold-plated temple reflects in the sacred Amrit Sarovar. Free langar served 24/7.",
     image: { url: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800", filename: "golden_temple" },
     price: 0, location: "Amritsar", country: "India",
-    category: "tourist", placeType: "temple", priceRange: "free",
+    category: "experience", placeType: "temple", priceRange: "free",
     openingHours: "Open 24/7", amenities: [],
     phone: "+91 183 255 3957", isVerified: true, averageRating: 4.9,
     geometry: { type: "Point", coordinates: [74.8765, 31.6200] }
@@ -707,7 +707,7 @@ module.exports.data = [
     description: "One of the 12 Jyotirlingas at 3,583m altitude. A sacred pilgrimage through stunning Himalayan scenery.",
     image: { url: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800", filename: "kedarnath" },
     price: 0, location: "Kedarnath, Uttarakhand", country: "India",
-    category: "tourist", placeType: "temple", priceRange: "free",
+    category: "experience", placeType: "temple", priceRange: "free",
     openingHours: "May - Nov, 6am - 8pm", amenities: [],
     phone: "", isVerified: true, averageRating: 4.9,
     geometry: { type: "Point", coordinates: [79.0669, 30.7352] }
@@ -717,7 +717,7 @@ module.exports.data = [
     description: "The richest and most visited temple in the world. Dedicated to Lord Venkateswara on the Tirumala hills.",
     image: { url: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800", filename: "tirupati" },
     price: 300, location: "Tirupati, Andhra Pradesh", country: "India",
-    category: "tourist", placeType: "temple", priceRange: "budget",
+    category: "experience", placeType: "temple", priceRange: "budget",
     openingHours: "2:30am - 1am", amenities: ["Parking"],
     phone: "0877-2277777", isVerified: true, averageRating: 4.8,
     geometry: { type: "Point", coordinates: [79.3474, 13.6288] }

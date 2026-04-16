@@ -1,0 +1,38 @@
+<% layout('layouts/boilerplate') -%>
+
+<div class="container py-4">
+  <div class="row">
+    <div class="col-lg-7 offset-lg-2">
+      <h3 style="font-family:'Poppins',sans-serif; font-weight:700;">
+        <i class="fa-solid fa-camera" style="color:var(--raahi-primary);"></i>
+        Share Your Travel Story
+      </h3>
+      <p class="text-muted mb-4">Share your experience from any place — not just listed ones</p>
+
+      <form action="/posts" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+
+        <div class="mb-3">
+          <label class="form-label fw-500">Photos (up to 5)</label>
+          <input type="file" name="images" class="form-control raahi-input" multiple accept="image/*" required>
+          <small class="text-muted">Select multiple photos to share your journey</small>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-500">Your Story</label>
+          <textarea name="caption" class="form-control raahi-input" rows="5"
+                    placeholder="Tell us about your experience..." required></textarea>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-500">Location (optional)</label>
+          <input type="text" name="location" class="form-control raahi-input"
+                 placeholder="e.g. Dharavi, Mumbai or Pangong Lake, Ladakh">
+        </div>
+
+        <button type="submit" class="btn raahi-btn-primary px-5 py-2">
+          <i class="fa-solid fa-share me-1"></i> Share Story
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

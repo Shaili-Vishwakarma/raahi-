@@ -1,0 +1,38 @@
+<div class="col">
+  <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark">
+    <div class="raahi-card card h-100">
+      <div class="position-relative">
+        <img src="<%= listing.image.url %>" alt="<%= listing.title %>"
+             style="height:180px; width:100%; object-fit:cover;">
+        <span class="raahi-badge badge-<%= listing.category || 'stay' %> position-absolute top-0 start-0 m-2">
+          <%= listing.category || 'stay' %>
+        </span>
+        <% if(listing.isVerified) { %>
+        <span class="position-absolute top-0 end-0 m-2 verified-badge">
+          <i class="fa-solid fa-circle-check"></i>
+        </span>
+        <% } %>
+      </div>
+      <div class="card-body px-3 py-2">
+        <h6 class="mb-1" style="font-family:'Poppins',sans-serif; font-weight:600; font-size:0.92rem;">
+          <%= listing.title %>
+        </h6>
+        <p class="text-muted mb-1" style="font-size:0.8rem;">
+          <i class="fa-solid fa-location-dot" style="color:#FF6B35; font-size:0.72rem;"></i>
+          <%= listing.location %>
+        </p>
+        <div class="d-flex justify-content-between align-items-center mt-1">
+          <span style="font-weight:700; font-size:0.92rem;">
+            &#8377;<%= listing.price.toLocaleString("en-IN") %>
+          </span>
+          <% if(listing.averageRating > 0) { %>
+          <span style="font-size:0.8rem; color:#64748b;">
+            <i class="fa-solid fa-star" style="color:#f59e0b;"></i>
+            <%= listing.averageRating %>
+          </span>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </a>
+</div>

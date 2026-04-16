@@ -42,12 +42,15 @@
           <div class="col-md-6">
             <label for="category" class="form-label fw-500">Category</label>
             <select id="category" name="listing[category]" class="form-select">
-              <option value="stay"     <%= listing.category === 'stay'      ? 'selected' : '' %>>🏨 Stay</option>
-              <option value="food"     <%= listing.category === 'food'      ? 'selected' : '' %>>🍽️ Food</option>
-              <option value="tourist"  <%= listing.category === 'tourist'   ? 'selected' : '' %>>📸 Tourist Spot</option>
-              <option value="shopping" <%= listing.category === 'shopping'  ? 'selected' : '' %>>🛒 Shopping</option>
-              <option value="emergency"<%= listing.category === 'emergency' ? 'selected' : '' %>>🏥 Emergency</option>
-              <option value="travel"   <%= listing.category === 'travel'    ? 'selected' : '' %>>⛽ Travel Needs</option>
+              <option value="stay"          <%= listing.category === 'stay'           ? 'selected' : '' %>>🏨 Stay</option>
+              <option value="experience"    <%= listing.category === 'experience'     ? 'selected' : '' %>>🧭 Experience / Tour Guide</option>
+              <option value="food"          <%= listing.category === 'food'           ? 'selected' : '' %>>🍽️ Food</option>
+              <option value="shopping"      <%= listing.category === 'shopping'       ? 'selected' : '' %>>🛒 Shopping</option>
+              <option value="salon"         <%= listing.category === 'salon'          ? 'selected' : '' %>>✂️ Salon</option>
+              <option value="convenience"   <%= listing.category === 'convenience'    ? 'selected' : '' %>>🏪 Convenience Store</option>
+              <option value="general-store" <%= listing.category === 'general-store'  ? 'selected' : '' %>>🏬 General Store</option>
+              <option value="catering"      <%= listing.category === 'catering'       ? 'selected' : '' %>>🍱 Catering</option>
+              <option value="massage"       <%= listing.category === 'massage'        ? 'selected' : '' %>>💆 Massage Therapist</option>
             </select>
           </div>
           <div class="col-md-6">

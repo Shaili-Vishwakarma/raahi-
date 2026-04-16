@@ -1,0 +1,147 @@
+<% layout('layouts/boilerplate') -%>
+
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <a href="/posts" class="text-decoration-none text-muted mb-3 d-inline-block">
+        <i class="fa-solid fa-arrow-left me-1"></i> Travel Stories
+      </a>
+
+      <!-- Author header -->
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <div class="raahi-review-avatar" style="width:48px; height:48px; font-size:1.2rem;">
+          <%= post.author.username.charAt(0).toUpperCase() %>
+        </div>
+        <div>
+          <h6 class="mb-0" style="font-family:'Poppins',sans-serif; font-weight:700;">
+            @<%= post.author.username %>
+          </h6>
+          <small class="text-muted">
+            <%= new Date(post.createdAt).toLocaleDateString('en-IN', {day:'numeric', month:'long', year:'numeric'}) %>
+            <% if(post.location) { %>
+            &nbsp;·&nbsp;<i class="fa-solid fa-location-dot" style="color:#FF6B35;"></i> <%= post.location %>
+            <% } %>
+          </small>
+        </div>
+        <% if(currUser && currUser._id.equals(post.author._id)) { %>
+        <form action="/posts/<%= post._id %>?_method=DELETE" method="post" class="ms-auto">
+          <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+        </form>
+        <% } %>
+      </div>
+
+      <!-- Images -->
+      <% if(post.images && post.images.length > 0) { %>
+      <div class="raahi-post-gallery mb-4">
+        <% post.images.forEach((img, i) => { %>
+        <img src="<%= img.url %>" alt="Travel photo <%= i+1 %>"
+             class="raahi-post-img" style="cursor:pointer;"
+             onclick="openLightbox('<%= img.url %>')">
+        <% }) %>
+      </div>
+      <% } %>
+
+      <!-- Caption -->
+      <p class="mb-4" style="font-size:1rem; line-height:1.8;"><%= post.caption %></p>
+
+      <!-- Like + Comment counts -->
+      <div class="d-flex gap-4 mb-4 pb-3 border-bottom">
+        <button id="likeBtn" class="btn raahi-save-btn"
+                data-post-id="<%= post._id %>"
+                data-liked="<%= currUser && post.likes.map(id=>id.toString()).includes(currUser._id.toString()) ? 'true' : 'false' %>">
+          <i class="fa-<%= currUser && post.likes.map(id=>id.toString()).includes(currUser._id.toString()) ? 'solid' : 'regular' %> fa-heart" style="color:#ef4444;"></i>
+          <span id="likeCount"><%= post.likes.length %></span> Likes
+        </button>
+        <span class="text-muted d-flex align-items-center gap-1">
+          <i class="fa-solid fa-comment"></i>
+          <span id="commentCount"><%= post.comments.length %></span> Comments
+        </span>
+      </div>
+
+      <!-- Comments -->
+      <div class="mb-4">
+        <h6 style="font-family:'Poppins',sans-serif; font-weight:600;">Comments</h6>
+        <div id="commentsList">
+          <% post.comments.forEach(c => { %>
+          <div class="d-flex gap-2 mb-3">
+            <div class="raahi-review-avatar" style="width:32px; height:32px; font-size:0.8rem; flex-shrink:0;">
+              <%= c.author ? c.author.username.charAt(0).toUpperCase() : '?' %>
+            </div>
+            <div>
+              <span style="font-weight:600; font-size:0.85rem;">
+                <%= c.author ? c.author.username : 'User' %>
+              </span>
+              <p class="mb-0 text-muted" style="font-size:0.88rem;"><%= c.text %></p>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+
+        <% if(currUser) { %>
+        <div class="d-flex gap-2 mt-3">
+          <div class="raahi-review-avatar" style="width:36px; height:36px; font-size:0.9rem; flex-shrink:0;">
+            <%= currUser.username.charAt(0).toUpperCase() %>
+          </div>
+          <div class="flex-grow-1 d-flex gap-2">
+            <input type="text" id="commentInput" class="form-control raahi-input"
+                   placeholder="Add a comment..." style="border-radius:50px;">
+            <button id="commentBtn" class="btn raahi-btn-primary px-3">Post</button>
+          </div>
+        </div>
+        <% } %>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:9999; align-items:center; justify-content:center;" onclick="this.style.display='none'">
+  <img id="lightboxImg" src="" style="max-width:90vw; max-height:90vh; border-radius:8px;">
+</div>
+
+<script>
+function openLightbox(url) {
+  document.getElementById('lightboxImg').src = url;
+  document.getElementById('lightbox').style.display = 'flex';
+}
+
+// Like toggle
+const likeBtn = document.getElementById('likeBtn');
+if (likeBtn) {
+  likeBtn.addEventListener('click', async () => {
+    const id = likeBtn.dataset.postId;
+    const res = await fetch('/posts/' + id + '/like', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+    const data = await res.json();
+    document.getElementById('likeCount').textContent = data.likes;
+    likeBtn.querySelector('i').className = data.liked ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+    likeBtn.querySelector('i').style.color = '#ef4444';
+  });
+}
+
+// Comment
+const commentBtn = document.getElementById('commentBtn');
+if (commentBtn) {
+  commentBtn.addEventListener('click', async () => {
+    const input = document.getElementById('commentInput');
+    const text = input.value.trim();
+    if (!text) return;
+    const id = '<%= post._id %>';
+    const res = await fetch('/posts/' + id + '/comment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text })
+    });
+    const data = await res.json();
+    if (data.success) {
+      document.getElementById('commentCount').textContent = data.count;
+      const div = document.createElement('div');
+      div.className = 'd-flex gap-2 mb-3';
+      div.innerHTML = '<div class="raahi-review-avatar" style="width:32px;height:32px;font-size:0.8rem;flex-shrink:0;">' + data.username.charAt(0).toUpperCase() + '</div><div><span style="font-weight:600;font-size:0.85rem;">' + data.username + '</span><p class="mb-0 text-muted" style="font-size:0.88rem;">' + data.text + '</p></div>';
+      document.getElementById('commentsList').appendChild(div);
+      input.value = '';
+    }
+  });
+}
+</script>

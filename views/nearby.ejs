@@ -1,0 +1,199 @@
+<% layout('layouts/boilerplate') -%>
+
+<div class="raahi-nearby-page">
+
+  <!-- Sidebar -->
+  <aside class="raahi-map-sidebar">
+    <div class="raahi-map-sidebar-header">
+      <h6 class="mb-0" style="font-family:'Poppins',sans-serif; font-weight:700;">
+        <i class="fa-solid fa-store me-2" style="color:var(--raahi-primary);"></i>
+        Nearby Places
+      </h6>
+    </div>
+
+    <!-- Type filter pills -->
+    <div class="raahi-map-cats">
+      <button class="raahi-cat-pill active" data-type="all">All</button>
+      <button class="raahi-cat-pill" data-type="salon">✂️ Salons</button>
+      <button class="raahi-cat-pill" data-type="shopping">🛍️ Shopping</button>
+      <button class="raahi-cat-pill" data-type="general-store">🏬 Stores</button>
+      <button class="raahi-cat-pill" data-type="convenience">🏪 Convenience</button>
+    </div>
+
+    <!-- Detect location button -->
+    <div class="p-3 border-bottom">
+      <button id="detectBtn" class="btn raahi-btn-primary w-100">
+        <i class="fa-solid fa-location-crosshairs me-2"></i>
+        Find Places Near Me
+      </button>
+      <p id="locationStatus" class="text-muted text-center mt-2 mb-0" style="font-size:0.8rem;"></p>
+    </div>
+
+    <!-- Results list -->
+    <div class="raahi-map-list" id="nearbyList">
+      <div class="raahi-map-empty">
+        <i class="fa-solid fa-location-crosshairs"></i>
+        <p>Click "Find Places Near Me" to discover nearby salons, shops and stores</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Map -->
+  <div class="raahi-map-container" id="nearbyMap"></div>
+
+</div>
+
+<script>
+let map, currentType = 'all', userLat, userLng;
+let markers = [];
+
+// Init map
+document.addEventListener('DOMContentLoaded', () => {
+  map = L.map('nearbyMap').setView([20.5937, 78.9629], 5);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+  L.control.zoom({ position: 'bottomright' }).addTo(map);
+});
+
+// Type icons
+const typeIcons = {
+  beauty_salon: '✂️', salon: '✂️',
+  mall: '🏬', clothes: '👗', shoes: '👟', boutique: '🛍️',
+  supermarket: '🛒', grocery: '🛒', general: '🏪',
+  convenience: '🏪', kirana: '🏪',
+  default: '📍'
+};
+
+function getIcon(type) {
+  return typeIcons[type] || typeIcons.default;
+}
+
+// Detect location + search
+document.getElementById('detectBtn').addEventListener('click', () => {
+  const btn = document.getElementById('detectBtn');
+  const status = document.getElementById('locationStatus');
+
+  if (!navigator.geolocation) {
+    status.textContent = 'Geolocation not supported by your browser';
+    return;
+  }
+
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> Detecting...';
+  btn.disabled = true;
+  status.textContent = '';
+
+  navigator.geolocation.getCurrentPosition(pos => {
+    userLat = pos.coords.latitude;
+    userLng = pos.coords.longitude;
+    btn.innerHTML = '<i class="fa-solid fa-location-crosshairs me-2"></i> Find Places Near Me';
+    btn.disabled = false;
+    status.textContent = 'Location detected!';
+    searchNearby();
+  }, err => {
+    btn.innerHTML = '<i class="fa-solid fa-location-crosshairs me-2"></i> Find Places Near Me';
+    btn.disabled = false;
+    status.textContent = 'Could not get location. Please allow access.';
+  }, { timeout: 8000 });
+});
+
+// Category pills
+document.querySelectorAll('.raahi-cat-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.raahi-cat-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentType = btn.dataset.type;
+    if (userLat && userLng) searchNearby();
+  });
+});
+
+async function searchNearby() {
+  const list = document.getElementById('nearbyList');
+  list.innerHTML = '<div class="raahi-map-empty"><i class="fa-solid fa-spinner fa-spin"></i><p>Searching...</p></div>';
+
+  // Clear existing markers
+  markers.forEach(m => map.removeLayer(m));
+  markers = [];
+
+  try {
+    const res = await fetch('/nearby/search?lat=' + userLat + '&lng=' + userLng + '&type=' + currentType + '&radius=2000');
+    const data = await res.json();
+
+    if (data.error || !data.places || data.places.length === 0) {
+      list.innerHTML = '<div class="raahi-map-empty"><i class="fa-solid fa-store"></i><p>No places found nearby. Try a different category.</p></div>';
+      return;
+    }
+
+    // Center map on user
+    map.setView([userLat, userLng], 15);
+
+    // User marker
+    L.circleMarker([userLat, userLng], {
+      radius: 8, fillColor: '#FF6B35', color: '#fff',
+      weight: 2, fillOpacity: 1
+    }).addTo(map).bindPopup('<b>You are here</b>');
+
+    // Render list + markers
+    list.innerHTML = '<p class="px-3 pt-2 text-muted mb-1" style="font-size:0.8rem;">' + data.places.length + ' places found</p>';
+
+    data.places.forEach(place => {
+      const icon = getIcon(place.type);
+      const dist = getDistance(userLat, userLng, place.lat, place.lng);
+
+      // Sidebar card
+      const card = document.createElement('div');
+      card.className = 'raahi-map-card';
+      card.innerHTML = `
+        <div style="font-size:1.5rem; flex-shrink:0;">${icon}</div>
+        <div class="raahi-map-card-body">
+          <p class="raahi-map-card-title">${place.name}</p>
+          <p class="raahi-map-card-loc">${place.type.replace(/_/g,' ')}</p>
+          <div class="raahi-map-card-meta">
+            <span>${dist < 1000 ? dist + 'm' : (dist/1000).toFixed(1) + 'km'}</span>
+            ${place.phone ? '<a href="tel:' + place.phone + '" style="color:#FF6B35;"><i class="fa-solid fa-phone"></i></a>' : ''}
+          </div>
+        </div>
+      `;
+
+      // Map marker
+      const marker = L.marker([place.lat, place.lng])
+        .addTo(map)
+        .bindPopup(`
+          <div style="font-family:'Inter',sans-serif; min-width:160px;">
+            <b style="font-family:'Poppins',sans-serif;">${icon} ${place.name}</b><br>
+            <span style="font-size:0.8rem; color:#64748b; text-transform:capitalize;">${place.type.replace(/_/g,' ')}</span>
+            ${place.address ? '<br><span style="font-size:0.78rem;">' + place.address + '</span>' : ''}
+            ${place.phone ? '<br><a href="tel:' + place.phone + '" style="color:#FF6B35; font-size:0.82rem;"><i class="fa-solid fa-phone me-1"></i>' + place.phone + '</a>' : ''}
+            ${place.opening_hours ? '<br><span style="font-size:0.75rem; color:#64748b;"><i class="fa-solid fa-clock me-1"></i>' + place.opening_hours + '</span>' : ''}
+          </div>
+        `);
+
+      markers.push(marker);
+
+      card.addEventListener('click', () => {
+        map.flyTo([place.lat, place.lng], 17, { duration: 0.6 });
+        marker.openPopup();
+        document.querySelectorAll('.raahi-map-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      list.appendChild(card);
+    });
+
+  } catch (err) {
+    list.innerHTML = '<div class="raahi-map-empty"><i class="fa-solid fa-triangle-exclamation"></i><p>Error fetching places. Try again.</p></div>';
+  }
+}
+
+// Haversine distance in metres
+function getDistance(lat1, lng1, lat2, lng2) {
+  const R = 6371000;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLng = (lng2 - lng1) * Math.PI / 180;
+  const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+            Math.cos(lat1 * Math.PI/180) * Math.cos(lat2 * Math.PI/180) *
+            Math.sin(dLng/2) * Math.sin(dLng/2);
+  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)));
+}
+</script>

@@ -1,0 +1,89 @@
+<% layout('layouts/boilerplate') -%>
+
+<div class="container py-4">
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2">
+      <h3 style="font-family:'Poppins',sans-serif; font-weight:700;">
+        <i class="fa-solid fa-person-hiking" style="color:var(--raahi-primary);"></i>
+        Host an Experience
+      </h3>
+      <p class="text-muted mb-4">Share your local knowledge with travellers</p>
+
+      <form action="/experiences" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+
+        <div class="mb-3">
+          <label class="form-label fw-500">Title</label>
+          <input type="text" name="experience[title]" class="form-control raahi-input"
+                 placeholder="e.g. Dharavi Slum Tour & Street Food Walk" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-500">Description</label>
+          <textarea name="experience[description]" class="form-control raahi-input" rows="4" required></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-500">Cover Image</label>
+          <input type="file" name="experience[image][url]" class="form-control raahi-input" required>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label class="form-label fw-500">Price (₹ / person)</label>
+            <input type="number" name="experience[price]" class="form-control raahi-input" placeholder="999" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-500">Duration</label>
+            <input type="text" name="experience[duration]" class="form-control raahi-input" placeholder="3 hours">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-500">Max Guests</label>
+            <input type="number" name="experience[maxGuests]" class="form-control raahi-input" placeholder="10">
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-8">
+            <label class="form-label fw-500">Location</label>
+            <input type="text" name="experience[location]" class="form-control raahi-input"
+                   placeholder="Dharavi, Mumbai" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-500">Country</label>
+            <input type="text" name="experience[country]" class="form-control raahi-input"
+                   placeholder="India" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-500">Meeting Point</label>
+          <input type="text" name="experience[meetingPoint]" class="form-control raahi-input"
+                 placeholder="e.g. Dharavi Bus Stop, Gate 1">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-500">Your Phone Number (for call bookings)</label>
+          <input type="text" name="experience[guidePhone]" class="form-control raahi-input"
+                 placeholder="+91 98765 43210">
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-500">What's Included</label>
+          <div class="d-flex flex-wrap gap-3">
+            <% ['Guide', 'Lunch', 'Transport', 'Entry Fees', 'Snacks', 'Water', 'Photography'].forEach(item => { %>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="experience[includes]"
+                     value="<%= item %>" id="inc-<%= item %>">
+              <label class="form-check-label" for="inc-<%= item %>"><%= item %></label>
+            </div>
+            <% }) %>
+          </div>
+        </div>
+
+        <button type="submit" class="btn raahi-btn-primary px-5 py-2">
+          <i class="fa-solid fa-plus me-1"></i> List Experience
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

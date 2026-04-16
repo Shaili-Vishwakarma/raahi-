@@ -7,13 +7,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ── Category marker colours ─────────────────────────────────────────────
   const CAT_COLORS = {
-    stay:      '#3b82f6',   // blue
-    food:      '#f97316',   // orange
-    tourist:   '#22c55e',   // green
-    shopping:  '#ec4899',   // pink
-    emergency: '#ef4444',   // red
-    travel:    '#8b5cf6',   // purple
-    default:   '#64748b'    // grey
+    stay:           '#3b82f6',
+    food:           '#f97316',
+    experience:     '#eab308',
+    shopping:       '#ec4899',
+    salon:          '#a855f7',
+    convenience:    '#22c55e',
+    'general-store':'#0ea5e9',
+    catering:       '#f59e0b',
+    massage:        '#d946ef',
+    default:        '#64748b'
   };
 
   function makeIcon(category) {

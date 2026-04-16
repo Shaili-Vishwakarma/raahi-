@@ -76,42 +76,6 @@
      class="filter-icon-btn <%= category === 'food' ? 'active' : '' %>">
     <i class="fa-solid fa-utensils"></i><span>Food</span>
   </a>
-  <a href="/listings?category=tourist"
-     class="filter-icon-btn <%= category === 'tourist' ? 'active' : '' %>">
-    <i class="fa-solid fa-camera"></i><span>Tourist</span>
-  </a>
-  <a href="/listings?category=shopping"
-     class="filter-icon-btn <%= category === 'shopping' ? 'active' : '' %>">
-    <i class="fa-solid fa-bag-shopping"></i><span>Shopping</span>
-  </a>
-  <a href="/listings?category=emergency"
-     class="filter-icon-btn <%= category === 'emergency' ? 'active' : '' %>">
-    <i class="fa-solid fa-kit-medical"></i><span>Emergency</span>
-  </a>
-  <a href="/listings?category=travel"
-     class="filter-icon-btn <%= category === 'travel' ? 'active' : '' %>">
-    <i class="fa-solid fa-train"></i><span>Travel</span>
-  </a>
-  <a href="/listings?search=mountain"
-     class="filter-icon-btn <%= search === 'mountain' ? 'active' : '' %>">
-    <i class="fa-solid fa-mountain"></i><span>Mountains</span>
-  </a>
-  <a href="/listings?search=beach"
-     class="filter-icon-btn <%= search === 'beach' ? 'active' : '' %>">
-    <i class="fa-solid fa-umbrella-beach"></i><span>Beach</span>
-  </a>
-  <a href="/listings?search=camping"
-     class="filter-icon-btn <%= search === 'camping' ? 'active' : '' %>">
-    <i class="fa-solid fa-campground"></i><span>Camping</span>
-  </a>
-  <a href="/listings?search=temple"
-     class="filter-icon-btn <%= search === 'temple' ? 'active' : '' %>">
-    <i class="fa-solid fa-place-of-worship"></i><span>Temples</span>
-  </a>
-  <a href="/listings?search=boat"
-     class="filter-icon-btn <%= search === 'boat' ? 'active' : '' %>">
-    <i class="fa-solid fa-ferry"></i><span>Boats</span>
-  </a>
 
   <!-- Tax toggle -->
   <div class="tax-pill">
@@ -165,8 +129,11 @@
             </p>
             <div class="d-flex justify-content-between align-items-center mt-2">
               <%
-                const idxLabels = { stay:'/ night', food:'avg/person', tourist:'entry fee',
-                                    shopping:'starting', emergency:'consult', travel:'fare' };
+                const idxLabels = {
+                  stay: '/ night', food: 'avg/person', experience: '/ person',
+                  shopping: 'starting', salon: '/ session', convenience: 'starting',
+                  'general-store': 'starting', catering: '/ plate', massage: '/ session'
+                };
                 const idxLabel = idxLabels[listing.category] || '/ night';
               %>
               <span class="listing-price" style="font-weight:600; font-size:0.92rem;"

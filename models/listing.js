@@ -33,7 +33,7 @@ const listingSchema = new Schema({
     // --- Phase 1: New fields ---
     category: {
         type: String,
-        enum: ['stay', 'food', 'tourist', 'shopping', 'emergency', 'travel'],
+        enum: ['stay', 'food', 'experience'],
         default: 'stay'
     },
     placeType: {

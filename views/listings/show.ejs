@@ -35,12 +35,15 @@
       <%
         // Category-aware price label and CTA config
         const catConfig = {
-          stay:      { priceLabel: '/ night',       priceIcon: 'fa-moon',          ctaLabel: 'Reserve',          ctaIcon: 'fa-calendar-check' },
-          food:      { priceLabel: 'avg per person', priceIcon: 'fa-utensils',      ctaLabel: 'View Menu',        ctaIcon: 'fa-book-open' },
-          tourist:   { priceLabel: 'entry fee',      priceIcon: 'fa-ticket',        ctaLabel: 'Book Guide',       ctaIcon: 'fa-person-hiking' },
-          shopping:  { priceLabel: 'starting price', priceIcon: 'fa-bag-shopping',  ctaLabel: 'Visit Market',     ctaIcon: 'fa-store' },
-          emergency: { priceLabel: 'consultation',   priceIcon: 'fa-stethoscope',   ctaLabel: 'Book Appointment', ctaIcon: 'fa-calendar-plus' },
-          travel:    { priceLabel: 'fare approx.',   priceIcon: 'fa-train',         ctaLabel: 'Get Directions',   ctaIcon: 'fa-diamond-turn-right' },
+          stay:          { priceLabel: '/ night',        priceIcon: 'fa-moon',               ctaLabel: 'Reserve',           ctaIcon: 'fa-calendar-check' },
+          food:          { priceLabel: 'avg per person',  priceIcon: 'fa-utensils',           ctaLabel: 'View Menu',         ctaIcon: 'fa-book-open' },
+          experience:    { priceLabel: '/ person',        priceIcon: 'fa-person-hiking',      ctaLabel: 'Book Experience',   ctaIcon: 'fa-calendar-check' },
+          shopping:      { priceLabel: 'starting price',  priceIcon: 'fa-bag-shopping',       ctaLabel: 'Visit Market',      ctaIcon: 'fa-store' },
+          salon:         { priceLabel: '/ session',       priceIcon: 'fa-scissors',           ctaLabel: 'Book Appointment',  ctaIcon: 'fa-calendar-plus' },
+          convenience:   { priceLabel: 'starting price',  priceIcon: 'fa-store',              ctaLabel: 'Visit Store',       ctaIcon: 'fa-store' },
+          'general-store':{ priceLabel: 'starting price', priceIcon: 'fa-shop',               ctaLabel: 'Visit Store',       ctaIcon: 'fa-shop' },
+          catering:      { priceLabel: '/ plate',         priceIcon: 'fa-bowl-food',          ctaLabel: 'Book Catering',     ctaIcon: 'fa-calendar-plus' },
+          massage:       { priceLabel: '/ session',       priceIcon: 'fa-hand-holding-heart', ctaLabel: 'Book Session',      ctaIcon: 'fa-calendar-plus' },
         };
         const cfg = catConfig[listing.category] || catConfig.stay;
       %>
@@ -362,6 +365,11 @@
           <a href="/listings/<%= listing._id %>/book" class="btn btn-sm raahi-btn-primary px-4">
             <i class="fa-solid <%= cfg.ctaIcon %> me-1"></i> <%= cfg.ctaLabel %>
           </a>
+          <% if(listing.category === 'stay') { %>
+          <a href="/chat/start/<%= listing._id %>" class="btn btn-sm btn-outline-secondary">
+            <i class="fa-solid fa-comment me-1"></i> Message Host
+          </a>
+          <% } %>
           <% } else { %>
           <a href="/login" class="btn btn-sm raahi-btn-primary px-4">
             <i class="fa-solid <%= cfg.ctaIcon %> me-1"></i> Login to <%= cfg.ctaLabel %>

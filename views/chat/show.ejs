@@ -1,0 +1,98 @@
+<% layout('layouts/boilerplate') -%>
+
+<div class="raahi-chat-page">
+
+  <!-- Chat header -->
+  <div class="raahi-chat-header">
+    <a href="/chat" class="text-decoration-none text-muted me-3">
+      <i class="fa-solid fa-arrow-left"></i>
+    </a>
+    <div class="raahi-review-avatar" style="width:40px; height:40px; font-size:1rem; flex-shrink:0;">
+      <%= otherUser ? otherUser.username.charAt(0).toUpperCase() : '?' %>
+    </div>
+    <div class="ms-2">
+      <div style="font-weight:700; font-family:'Poppins',sans-serif;">
+        @<%= otherUser ? otherUser.username : 'Unknown' %>
+      </div>
+      <% if(conversation.listing) { %>
+      <small class="text-muted">
+        <i class="fa-solid fa-bed me-1" style="color:#FF6B35;"></i>
+        <a href="/listings/<%= conversation.listing._id %>" class="text-muted text-decoration-none">
+          <%= conversation.listing.title %>
+        </a>
+      </small>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div class="raahi-chat-messages" id="chatMessages">
+    <% for(let msg of conversation.messages) { %>
+    <div class="raahi-msg <%= msg.sender._id.toString() === currUser._id.toString() ? 'raahi-msg-mine' : 'raahi-msg-theirs' %>">
+      <div class="raahi-msg-bubble">
+        <%= msg.text %>
+      </div>
+      <small class="raahi-msg-time">
+        <%= new Date(msg.createdAt).toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}) %>
+      </small>
+    </div>
+    <% } %>
+  </div>
+
+  <!-- Input -->
+  <div class="raahi-chat-input-bar">
+    <input type="text" id="msgInput" class="raahi-chat-input" placeholder="Type a message..." autocomplete="off">
+    <button id="sendBtn" class="raahi-chat-send">
+      <i class="fa-solid fa-paper-plane"></i>
+    </button>
+  </div>
+
+</div>
+
+<!-- Pass data via hidden element -->
+<div id="chatData" style="display:none;"
+     data-conv-id="<%= conversation._id %>"
+     data-user-id="<%= currUser._id %>"
+     data-username="<%= currUser.username %>">
+</div>
+
+<!-- Socket.io client -->
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  const cd = document.getElementById('chatData').dataset;
+  const convId = cd.convId;
+  const userId = cd.userId;
+  const username = cd.username;
+
+  const socket = io();
+  socket.emit('joinRoom', convId);
+
+  // Scroll to bottom
+  const chatMessages = document.getElementById('chatMessages');
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+
+  // Send message
+  function sendMessage() {
+    const input = document.getElementById('msgInput');
+    const text = input.value.trim();
+    if (!text) return;
+    socket.emit('sendMessage', { convId, text, userId, username });
+    input.value = '';
+  }
+
+  document.getElementById('sendBtn').addEventListener('click', sendMessage);
+  document.getElementById('msgInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') sendMessage();
+  });
+
+  // Receive message
+  socket.on('newMessage', (msg) => {
+    const isMine = msg.userId === userId;
+    const div = document.createElement('div');
+    div.className = 'raahi-msg ' + (isMine ? 'raahi-msg-mine' : 'raahi-msg-theirs');
+    div.innerHTML = '<div class="raahi-msg-bubble">' + msg.text + '</div>' +
+                    '<small class="raahi-msg-time">' + new Date().toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}) + '</small>';
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  });
+</script>

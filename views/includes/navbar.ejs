@@ -13,6 +13,15 @@
             <!-- Left links -->
             <div class="navbar-nav">
                 <a class="nav-link" href="/listings">Explore</a>
+                <a class="nav-link" href="/experiences">
+                    <i class="fa-solid fa-person-hiking"></i> Experiences
+                </a>
+                <a class="nav-link" href="/posts">
+                    <i class="fa-solid fa-images"></i> Stories
+                </a>
+                <a class="nav-link" href="/nearby">
+                    <i class="fa-solid fa-store"></i> Nearby
+                </a>
                 <a class="nav-link" href="/map">
                     <i class="fa-solid fa-map"></i> Map
                 </a>
@@ -27,13 +36,9 @@
 
                     <!-- Category dropdown -->
                     <select name="category" class="raahi-search-select" title="Category">
-                        <option value="all"      <%= typeof category !== 'undefined' && category === 'all'       ? 'selected' : '' %>>All</option>
-                        <option value="stay"     <%= typeof category !== 'undefined' && category === 'stay'      ? 'selected' : '' %>>🏨 Stay</option>
-                        <option value="food"     <%= typeof category !== 'undefined' && category === 'food'      ? 'selected' : '' %>>🍽️ Food</option>
-                        <option value="tourist"  <%= typeof category !== 'undefined' && category === 'tourist'   ? 'selected' : '' %>>📸 Tourist</option>
-                        <option value="shopping" <%= typeof category !== 'undefined' && category === 'shopping'  ? 'selected' : '' %>>🛒 Shopping</option>
-                        <option value="emergency"<%= typeof category !== 'undefined' && category === 'emergency' ? 'selected' : '' %>>🏥 Emergency</option>
-                        <option value="travel"   <%= typeof category !== 'undefined' && category === 'travel'    ? 'selected' : '' %>>⛽ Travel</option>
+                        <option value="all"        <%= typeof category !== 'undefined' && category === 'all'  ? 'selected' : '' %>>All</option>
+                        <option value="stay"       <%= typeof category !== 'undefined' && category === 'stay' ? 'selected' : '' %>>🏨 Stay</option>
+                        <option value="food"       <%= typeof category !== 'undefined' && category === 'food' ? 'selected' : '' %>>🍽️ Food</option>
                     </select>
 
                     <div class="raahi-search-divider"></div>
@@ -72,6 +77,9 @@
                     </a>
                     <a class="nav-link" href="/bookings">
                         <i class="fa-solid fa-calendar-check"></i> Bookings
+                    </a>
+                    <a class="nav-link" href="/chat">
+                        <i class="fa-solid fa-comments"></i> Messages
                     </a>
                     <a class="nav-link" href="/logout"><b>Logout</b></a>
                 <% } %>
