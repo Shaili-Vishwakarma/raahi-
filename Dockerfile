@@ -13,8 +13,8 @@ RUN npm install --legacy-peer-deps --omit=dev
 # Copy rest of the application
 COPY . .
 
-# Expose port 8080 (required by AWS Elastic Beanstalk)
-EXPOSE 8080
+# Expose port 3000 (Beanstalk maps port 80 → this port)
+EXPOSE 3000
 
 # Start the app
 CMD ["node", "app.js"]
