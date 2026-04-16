@@ -57,7 +57,11 @@ main().then(() => console.log('Connected to MongoDB'))
 .catch(err => console.log(err));
 
 async function main() {
-  await mongoose.connect(dbUrl);
+  await mongoose.connect(dbUrl, {
+    serverSelectionTimeoutMS: 30000,
+    socketTimeoutMS: 45000,
+    connectTimeoutMS: 30000
+  });
 }
 
 // MongoDB connection error handler
