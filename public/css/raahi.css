@@ -1190,6 +1190,7 @@ a {
     text-decoration: none;
     transition: background 0.15s;
     backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
 }
 
 .raahi-hero-cats a:hover {
